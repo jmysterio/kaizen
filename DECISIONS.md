@@ -2,6 +2,37 @@
 
 Short log of significant choices and why. Newest first.
 
+## After the trial: ideas to review
+New scope waits here until the owner ends the 2-week live-in. Then everything is sorted, sized and built in one batch.
+- _(none yet)_
+
+## 2026-11-29 — Phase 2a: Tomorrow's goals (planned, not built)
+Decided (owner):
+- **Up to three goals for tomorrow**, entered on the **Today screen in the evening**. No time, place or phone fields.
+- **Comes before Morning pages** (now Phase 2b), and **nothing is built until the owner ends the trial**. Until then,
+  two temporary Evening reflection questions do the job. Remove them when this ships.
+
+Build plan (reviewed by llm-council as a one-block version; three goals is the owner's later choice):
+- **Data:** the empty `tasks` table, already in the schema and backups, so no schema version change. Each goal has
+  `kind: 'daily-goal'` (new), `title`, `date` = the day it's for, `done`, and new optional `closedAt` and `note`.
+  Four states stay separate: not planned (no records), unanswered, done, missed (closed and not done). Silence never
+  becomes "missed".
+- **Code:** `src/data/repos/dailyGoals.ts` on `makeRepo`; `planDate(now)` beside `toDateKey` in `src/data/dates.ts`.
+  At most three goals per date, enforced in a transaction.
+- **Evening, 5 PM to 4 AM:** a "Plan for Tuesday, Dec 1" card with three one-line boxes, at least one required. The
+  real date is always shown. Between midnight and 4 AM it plans the day that just started.
+- **Next day:** the goals are the first card, with a tap to mark each done. Editable until closed, so a changed day
+  isn't a failure.
+- **Closing** comes above planning in the evening. "Close the day" marks the rest as not done, with an optional "What got in the way?" for each. An
+  unanswered day stays answerable.
+- **Details:** typing survives a killed app (same approach as the journal draft). Saving visibly confirms. Today reads
+  the clock once when it opens, so it must refresh when the app returns to the front. Saving an Evening reflection
+  shows a "Plan tomorrow" link.
+- **Not included:** reminders, streaks, scores, more than three goals, automatic carry-over, a Timer link.
+- **Verify:** unit tests with a fake clock (16:59, 17:00, 23:59, 00:30, 04:00), the three-goal limit, all four states,
+  backup and restore; Playwright for plan, half-typed draft, next day, close and unanswered day; all three themes at
+  393 px; then the iPhone.
+
 ## 2026-11-29 — Vision: morning pages and habit helpers
 Decided (owner):
 - **Affirmation splash** each time the app opens, showing one of the 10 Marcus Aurelius affirmations.
@@ -10,7 +41,7 @@ Decided (owner):
   and ideas from Atomic Habits for stopping bad habits I mention.
 
 Assumed (change if wrong):
-- Morning pages come right after the live-in because they are small; helpers wait for Goals (Phase 4).
+- Morning pages come after Tomorrow's goals (Phase 2a) because they are small; helpers wait for Goals (Phase 4).
 - Splash: on launch, and on returning after 30+ minutes away. About 3 seconds, a tap skips it, no repeat of the last
   affirmation, respects reduced motion, never covers a restore or an error.
 - Nothing is added to a calendar or sent anywhere without approval.

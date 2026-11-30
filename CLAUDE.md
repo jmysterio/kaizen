@@ -35,7 +35,9 @@ Settings → Diagnostics replaces Safari Web Inspector. Deployed to GitHub Pages
 
 ## V1 scope — the six
 Today · Journal · Habits · Timer · Year Calendar · Weekly Review, plus a light goals layer
-(annual goals + weekly priorities), Settings, and the Morning pages below. Habit helpers come after v1.
+(annual goals + weekly priorities), Settings, and the Tomorrow's goals and Morning pages below. Habit helpers come
+after v1. **The app is in its trial (2-week live-in): build no features until the owner ends it. Add new ideas to
+"After the trial: ideas to review" in DECISIONS.md.**
 Everything else is backlog: monthly/quarterly/annual reviews,
 full goal cascade, Google Calendar, charts, push reminders, local speech-to-text, sync, voice inbox, LLM reviews.
 
@@ -47,7 +49,9 @@ full goal cascade, Google Calendar, charts, push reminders, local speech-to-text
 - YEAR CALENDAR: purpose-built, no stock month widget. 12 months on desktop; compact scrollable year on iPhone.
 - WEEKLY REVIEW: original prompts inspired by Covey's 7 Habits and Atomic Habits' four laws (never book
   passages); exports a markdown "review packet".
-- MORNING PAGES (Phase 2): splash with one affirmation when the app opens, brief and dismissed by a tap; Affirmations
+- TOMORROW'S GOALS (Phase 2a): up to three goals entered on Today the evening before, shown first the next day, closed
+  that evening. Build plan in DECISIONS.md (2026-11-29).
+- MORNING PAGES (Phase 2b): splash with one affirmation when the app opens, brief and dismissed by a tap; Affirmations
   page (all 10); 7 Habits page (original summary of each habit, with "add a habit"). Static content, no new table.
 - HABIT HELPERS (Phase 6, after Goals): suggest calendar events from goals, tasks, habits and daily input; suggest ways
   to stop bad habits mentioned in daily input. The owner approves each one. Read the open decisions in DECISIONS.md
