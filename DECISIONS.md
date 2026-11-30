@@ -2,6 +2,29 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-11-29 — Vision: morning pages and habit helpers
+Decided (owner):
+- **Affirmation splash** each time the app opens, showing one of the 10 Marcus Aurelius affirmations.
+- **Affirmations page** for the morning ritual, and a **7 Habits page** to read for habit ideas.
+- **Later:** calendar events that remind me of habits I'm building, based on my daily input, goals, tasks and habits;
+  and ideas from Atomic Habits for stopping bad habits I mention.
+
+Assumed (change if wrong):
+- Morning pages come right after the live-in because they are small; helpers wait for Goals (Phase 4).
+- Splash: on launch, and on returning after 30+ minutes away. About 3 seconds, a tap skips it, no repeat of the last
+  affirmation, respects reduced motion, never covers a restore or an error.
+- Nothing is added to a calendar or sent anywhere without approval.
+
+Open (decide before Phase 6):
+1. **What reads the daily input?** (a) Guided on-device prompts where I name or tag the habit: private, no AI.
+   (b) A packet I export, paste into Claude and bring ideas back from: already the Weekly Review pattern.
+   (c) An AI service called by the app: automatic, but journal text leaves the device and a static app can't hide an
+   API key. *Recommended: (a) first, (b) when I want deeper ideas.* (c) would overturn the local-first rule.
+2. **Where do reminders live?** (a) A calendar file (`.ics`) I add to the iPhone calendar: no login or backend.
+   (b) Google Calendar: needs the OAuth spike and an account connection. (c) Kaizen's own Year Calendar: no phone
+   alerts. *Recommended: (a), after testing on the iPhone that the file opens from the installed app with its alert.*
+   Known cost: changing or removing a habit doesn't update events already added.
+
 ## 2026-11-23 — Design v1.1 and PR workflow
 - **Owner's Design System v1.1 adopted** (DESIGN_SYSTEM.md + moodboard) and implemented now rather than after the
   live-in, so the look keeps the app in daily use and later features are built in the final style.

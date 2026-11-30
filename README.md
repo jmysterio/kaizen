@@ -11,7 +11,12 @@ Everything is stored on your device. Nothing is sent anywhere.
 - ✅ **Phase 1 — Daily core:** Journal, Habits, Timer (built in parallel) and the Today screen.
 - ⏭ **Now — 2-week live-in:** use it daily; log friction as journal entries tagged `#kaizen-app`.
   Soak checks on day 1, 3, 7 go in DECISIONS.md.
-- Then: Phase 3 Year Calendar → Phase 4 Goals + Weekly Review.
+- Then, in order:
+  - **Phase 2 — Morning pages:** affirmation splash on opening, Affirmations page, 7 Habits page.
+  - **Phase 3 — Year Calendar.**
+  - **Phase 4 — Goals + Weekly Review.**
+  - **Phase 5 — Hardening.**
+  - **Phase 6 — Habit helpers:** suggested calendar events and ideas for stopping bad habits.
 
 Philosophy: PHILOSOPHY.md · Plan: ARCHITECTURE.md · DESIGN_SYSTEM.md · DECISIONS.md · instructions for Claude: CLAUDE.md
 

@@ -28,12 +28,15 @@ Settings → Diagnostics replaces Safari Web Inspector. Deployed to GitHub Pages
   entry if shapes change, and `src/data/__fixtures__/vN.json`. `migrations.test.ts` must pass.
 - Timers are stored timestamps recomputed on open (`startedAt`, `endedAt`, `pausedAt`, `pausedMs`, `isOpen`).
   At most one open TimeEntry, enforced inside a Dexie transaction.
+- The owner's real goals, habits, tasks, hobbies and journal text are typed into the app, never put in code, docs,
+  tests, fixtures, commits or PRs (this repo is public).
 - Dates are local `YYYY-MM-DD` via `toDateKey()` in `src/data/dates.ts`, never `toISOString()`.
 - Backup = JSON with `schemaVersion`; import is validated and transactional. Don't weaken `validateBackup`.
 
 ## V1 scope — the six
 Today · Journal · Habits · Timer · Year Calendar · Weekly Review, plus a light goals layer
-(annual goals + weekly priorities) and Settings. Everything else is backlog: monthly/quarterly/annual reviews,
+(annual goals + weekly priorities), Settings, and the Morning pages below. Habit helpers come after v1.
+Everything else is backlog: monthly/quarterly/annual reviews,
 full goal cascade, Google Calendar, charts, push reminders, local speech-to-text, sync, voice inbox, LLM reviews.
 
 - JOURNAL: multiple entries/day, free-form or 5 skippable prompts (accomplished, learned, do better, grateful,
@@ -44,6 +47,13 @@ full goal cascade, Google Calendar, charts, push reminders, local speech-to-text
 - YEAR CALENDAR: purpose-built, no stock month widget. 12 months on desktop; compact scrollable year on iPhone.
 - WEEKLY REVIEW: original prompts inspired by Covey's 7 Habits and Atomic Habits' four laws (never book
   passages); exports a markdown "review packet".
+- MORNING PAGES (Phase 2): splash with one affirmation when the app opens, brief and dismissed by a tap; Affirmations
+  page (all 10); 7 Habits page (original summary of each habit, with "add a habit"). Static content, no new table.
+- HABIT HELPERS (Phase 6, after Goals): suggest calendar events from goals, tasks, habits and daily input; suggest ways
+  to stop bad habits mentioned in daily input. The owner approves each one. Read the open decisions in DECISIONS.md
+  before designing.
+- BOOK NOTES: `../../Input Data/book-lessons.md` (local, not in this repo) has the 7 Habits (C1–C14), Atomic Habits
+  (A1–A19) and the affirmations (M1–M10). Read only the lessons you need; never copy the book text files here.
 
 ## Design
 Target look: DESIGN_SYSTEM.md (owner's v1.1 spec — source of truth) + `design-references/` (moodboard).
