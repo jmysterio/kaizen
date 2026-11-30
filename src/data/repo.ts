@@ -1,4 +1,5 @@
 import type { Table, UpdateSpec } from 'dexie'
+import { newId } from './id'
 import type { Base } from './types'
 
 export type NewRecord<T extends Base> = Omit<T, keyof Base> & Partial<Pick<Base, 'goalId'>>
@@ -13,7 +14,7 @@ export function makeRepo<T extends Base>(table: Table<T, string>) {
     all: () => table.filter((r) => !r.deletedAt).toArray(),
     create: async (data: NewRecord<T>): Promise<T> => {
       const now = Date.now()
-      const record = { ...data, id: crypto.randomUUID(), createdAt: now, updatedAt: now } as T
+      const record = { ...data, id: newId(), createdAt: now, updatedAt: now } as T
       await table.add(record)
       return record
     },

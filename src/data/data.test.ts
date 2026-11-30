@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { countRecords, exportBackup, importBackup, validateBackup } from './backup'
 import { KaizenDB } from './db'
 import { makeRepo } from './repo'
@@ -19,6 +19,20 @@ describe('makeRepo', () => {
     expect(await repo.get(e.id)).toBeUndefined()
     expect(await repo.all()).toHaveLength(0)
     expect(await db.journal.count()).toBe(1) // still there for recovery
+  })
+
+  it('creates records with valid unique ids when randomUUID is missing (http over Wi-Fi)', async () => {
+    const db = freshDb()
+    const repo = makeRepo(db.journal)
+    vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) })
+    try {
+      const a = await repo.create({ date: '2027-01-01', text: 'a' })
+      const b = await repo.create({ date: '2027-01-01', text: 'b' })
+      expect(a.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+      expect(a.id).not.toBe(b.id)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 

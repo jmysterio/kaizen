@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react'
 import { useState } from 'react'
 import { Card } from '../../components/Screen'
 import { quiet } from '../../components/styles'
+import { newId } from '../../data/id'
 import { DEFAULT_FORMS, saveForms, useForms } from '../../data/repos/journal'
 import type { JournalForm } from '../../data/types'
 
@@ -81,7 +82,7 @@ export function FormsEditor() {
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           className={`${quiet} inline-flex items-center gap-1`}
-          onClick={() => saveForms([...forms, { id: crypto.randomUUID(), name: 'New form', questions: [''] }])}
+          onClick={() => saveForms([...forms, { id: newId(), name: 'New form', questions: [''] }])}
         >
           <Plus size={16} strokeWidth={1.75} aria-hidden /> Add form
         </button>
