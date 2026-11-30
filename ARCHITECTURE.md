@@ -52,7 +52,7 @@ Shell: `src/app/Shell.tsx` (iPhone tab bar / desktop sidebar), `src/app/routes.t
 Types: `src/data/types.ts`. External Google Calendar events get their own table when that backlog item is built.
 
 ## Planned, not built
-- **Morning pages (Phase 2):** affirmations and 7 Habits summaries are static content in the bundle, so they work
+- **Morning pages (Phase 2b):** affirmations and 7 Habits summaries are static content in the bundle, so they work
   offline. No schema change.
 - **Habit helpers (Phase 6):** habits will need when/where fields and a way to mark a habit as one to stop. That is a
   new schema version with an upgrade and fixture. Don't add fields before then.

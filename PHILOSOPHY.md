@@ -44,8 +44,9 @@ Steps 1–3 feed the mind, step 4 records the truth, and steps 5–6 turn that t
 | 1. This year | Covey: begin with the end in mind | Annual goals · Year Calendar | Phases 3–4 |
 | 2. This week | Covey: first things first | Weekly priorities · Weekly Review | Phase 4 |
 | 3. Today | Covey + Atomic Habits | Today screen · habits due · Morning intentions | ✅ Built |
-| 3. Today: mindset | Marcus Aurelius | Affirmation splash · Affirmations page | Phase 2 |
-| 2–3. Habits worth building | Covey | 7 Habits page | Phase 2 |
+| 3. Today: goals set the night before | Covey: begin with the end in mind | Tomorrow's goals on Today | Phase 2a |
+| 3. Today: mindset | Marcus Aurelius | Affirmation splash · Affirmations page | Phase 2b |
+| 2–3. Habits worth building | Covey | 7 Habits page | Phase 2b |
 | 2–3. Remember to do it | Atomic Habits: make it obvious | Suggested calendar events | Phase 6 |
 | 4. Where time goes | Kaizen: see reality | Timer · daily and weekly totals | ✅ Built (linking time to goals: Phase 4) |
 | 5. Progress and tomorrow | Atomic Habits + Kaizen | Evening reflection · streaks and consistency · Weekly Review | ✅ Partly built |
