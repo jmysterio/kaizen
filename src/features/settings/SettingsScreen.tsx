@@ -5,6 +5,7 @@ import { countRecords, exportBackup, importBackup, markBackedUp, validateBackup,
 import { getDiagnostics } from '../../data/diagnostics'
 import { FormsEditor } from '../journal/FormsEditor'
 import { Atmosphere } from './Atmosphere'
+import { Laptop } from './Laptop'
 import { toDateKey } from '../../data/dates'
 import { THEMES, type ThemeChoice } from '../../app/theme'
 import { setSetting, useSetting } from '../../data/repos/settings'
@@ -138,6 +139,8 @@ export function SettingsScreen() {
           )}
           {message && <p role="status" className="mt-3 text-sm">{message}</p>}
         </Card>
+
+        <Laptop />
 
         <details className="glass rounded-card p-4" onToggle={refresh}>
           <summary className="cursor-pointer font-medium">Diagnostics</summary>

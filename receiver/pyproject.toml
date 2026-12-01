@@ -1,0 +1,15 @@
+[project]
+name = "kaizen-receiver"
+version = "0.1.0"
+description = "Private receiver that runs on the owner's laptop behind Tailscale Serve"
+requires-python = ">=3.13"
+dependencies = ["fastapi", "uvicorn"]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
