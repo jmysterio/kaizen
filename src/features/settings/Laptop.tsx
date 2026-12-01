@@ -1,35 +1,52 @@
 import { useState } from 'react'
+import { SyncStatus } from '../../components/SyncStatus'
 import { Card } from '../../components/Screen'
-import { primary } from '../../components/styles'
-import { checkLaptop, laptopAddress, type LaptopCheck } from '../../data/laptop'
-import { setSetting, useSetting } from '../../data/repos/settings'
+import { primary, quiet } from '../../components/styles'
+import { checkLaptop, laptopAddress, savedAddress, saveAddress, type LaptopCheck } from '../../data/laptop'
+import { syncNow, useLaptopSync } from '../../data/laptopSync'
 
-/** Step 1 of sending copies to the laptop: prove the phone can reach it. No journal data is sent. */
+/** Where copies go, whether they arrived, and how to send one now. */
 export function Laptop() {
-  const saved = useSetting('laptopAddress', '')
-  const [typed, setTyped] = useState<string>()
+  const [value, setValue] = useState(savedAddress)
   const [result, setResult] = useState<LaptopCheck>()
   const [busy, setBusy] = useState(false)
-  const value = typed ?? saved
+  const sync = useLaptopSync()
 
   const check = async () => {
     setBusy(true)
     setResult(undefined)
     const address = laptopAddress(value)
     if (address) {
-      await setSetting('laptopAddress', address)
-      setTyped(undefined)
+      saveAddress(address)
+      setValue(address)
     }
     setResult(await checkLaptop(value))
     setBusy(false)
+    await syncNow()
+  }
+
+  const turnOff = () => {
+    saveAddress('')
+    setValue('')
+    setResult(undefined)
+    void syncNow()
   }
 
   return (
     <Card>
       <h2 className="font-medium">Laptop</h2>
       <p className="mb-4 mt-1 text-sm text-ink-muted">
-        Tests the private connection to your laptop. No journal data is sent.
+        After you save, Kaizen sends a copy to your laptop over your private network. Background photos and unfinished
+        drafts aren’t sent.
       </p>
+      {sync.status !== 'off' && (
+        <>
+          <SyncStatus details />
+          <button className={`${primary} mb-6 mt-3`} disabled={sync.status === 'sending'} onClick={() => void syncNow(true)}>
+            Sync now
+          </button>
+        </>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -46,10 +63,17 @@ export function Laptop() {
             spellCheck={false}
             placeholder="laptop.tail1234.ts.net"
             value={value}
-            onChange={(e) => setTyped(e.target.value)}
+            onChange={(e) => setValue(e.target.value)}
           />
         </label>
-        <button className={`${primary} mt-3`} disabled={busy}>{busy ? 'Checking…' : 'Check connection'}</button>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button className={sync.status === 'off' ? primary : quiet} disabled={busy}>
+            {busy ? 'Checking…' : 'Check connection'}
+          </button>
+          {sync.status !== 'off' && (
+            <button type="button" className={quiet} onClick={turnOff}>Turn off</button>
+          )}
+        </div>
       </form>
       {result && <p role="status" className="mt-3 text-sm">{result.ok ? '✓ ' : ''}{result.message}</p>}
     </Card>

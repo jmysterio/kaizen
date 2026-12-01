@@ -21,7 +21,10 @@ The user installs on iPhone via Chrome "Add to Home Screen" (WebKit underneath �
 Settings → Diagnostics replaces Safari Web Inspector. Deployed to GitHub Pages at /kaizen/ (hash routing).
 
 ## Data rules (critical)
-- Local-first: IndexedDB + Dexie. No backend, cloud DB, analytics or telemetry. Data never leaves the device.
+- Local-first: IndexedDB + Dexie. No cloud DB, analytics or telemetry. Data leaves the phone only as a copy to the
+  owner's own laptop over their private network (`src/data/laptopSync.ts` → `receiver/`). Always save locally first.
+- The laptop keeps every copy as a new file, never overwriting or deleting. "Sent" is shown only when its SHA-256 matches.
+  Photos, `meta` and the laptop address are never sent. The address is per device (localStorage), never in a backup.
 - Only `src/data/**` touches Dexie. Screens import from `src/data/repos/*` (hooks + functions), never `db`.
 - Feature repos build on `makeRepo()` in `src/data/repo.ts`: UUID ids, createdAt/updatedAt, soft delete via `deletedAt`.
 - Every record may carry an optional `goalId`.

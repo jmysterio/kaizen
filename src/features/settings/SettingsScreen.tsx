@@ -102,7 +102,7 @@ export function SettingsScreen() {
         <Card>
           <h2 className="font-medium">Backup</h2>
           <p className="mb-4 mt-1 text-sm text-ink-muted">
-            Your data lives only on this device. Last backup: {fmtDate(diag?.lastBackupAt)}
+            Saves a file you keep yourself, photos included. Last one: {fmtDate(diag?.lastBackupAt)}
           </p>
           <div className="flex flex-wrap gap-2">
             <button className={primary} onClick={backUp} disabled={busy}>Back up now</button>

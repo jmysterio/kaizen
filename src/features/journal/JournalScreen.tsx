@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Search } from 'lucide-react'
 import { Card, Screen } from '../../components/Screen'
+import { SyncStatus } from '../../components/SyncStatus'
 import { primary, quiet } from '../../components/styles'
 import { toDateKey } from '../../data/dates'
 import {
@@ -219,6 +220,7 @@ export function JournalScreen() {
     <Screen title="Journal">
       <div className="space-y-6">
         <Composer />
+        <SyncStatus />
         {!!entries?.length && (
           <label className="relative block">
             <Search size={18} strokeWidth={1.75} aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />

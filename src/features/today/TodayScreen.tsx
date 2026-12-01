@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { href } from '../../app/router'
 import { Hero } from '../../components/Hero'
 import { Screen } from '../../components/Screen'
+import { SyncStatus } from '../../components/SyncStatus'
 import { primary, quiet } from '../../components/styles'
 import { toDateKey } from '../../data/dates'
 import { useTodayHabits } from '../../data/repos/habits'
@@ -55,6 +56,8 @@ export function TodayScreen() {
           <p className="mt-1 font-display text-xl leading-snug">{QUESTIONS[dayOfYear % QUESTIONS.length]}</p>
         </section>
       </Hero>
+
+      <SyncStatus />
 
       <Section
         title="Habits"

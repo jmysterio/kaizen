@@ -11,7 +11,10 @@ Repositories  src/data/repos/*.ts                (useLiveQuery hooks + commands)
    ▼
 Dexie  src/data/db.ts                            (versioned schema + upgrades)
    ▼
-IndexedDB on the device                          [future: encrypted sync adapter — not built]
+IndexedDB on the device
+   │  copy after each change (src/data/laptopSync.ts), one way, retried when the app is open
+   ▼
+Tailscale Serve → receiver/ on the owner's laptop → dated files outside the repo
 ```
 
 Shell: `src/app/Shell.tsx` (iPhone tab bar / desktop sidebar), `src/app/routes.tsx` (route table),
