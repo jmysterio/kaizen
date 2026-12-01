@@ -1,7 +1,7 @@
 # Kaizen
 
 A calm, private, iPhone-first app for journaling, habits, time and weekly reflection.
-Everything is stored on your device. Nothing is sent anywhere.
+Everything is stored on your device. The only thing sent anywhere is a copy to your own laptop, if you turn that on.
 
 **Live app:** https://jmysterio.github.io/kaizen/
 

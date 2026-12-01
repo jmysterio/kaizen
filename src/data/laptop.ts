@@ -10,6 +10,25 @@ export function laptopAddress(input: string): string | null {
   }
 }
 
+const KEY = 'kaizen.laptopAddress'
+
+/** Kept in localStorage, not settings: it belongs to this device, so restoring a backup elsewhere can't start sending from there. */
+export const savedAddress = (): string => {
+  try {
+    return localStorage.getItem(KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+export const saveAddress = (address: string) => {
+  try {
+    if (address) localStorage.setItem(KEY, address)
+    else localStorage.removeItem(KEY)
+  } catch {
+    // Storage blocked: sending stays off.
+  }
+}
+
 export interface LaptopCheck {
   ok: boolean
   message: string

@@ -6,7 +6,7 @@ Short log of significant choices and why. Newest first.
 New scope waits here until the owner ends the 2-week live-in. Then everything is sorted, sized and built in one batch.
 - _(none yet)_
 
-## 2026-12-01 — Copies of the data go to the owner's laptop (Step 1 of 4)
+## 2026-12-01 — Copies of the data go to the owner's laptop (Steps 1–2 of 4)
 Why: the iPhone reports "Storage persisted: No" (2026-11-30), so the phone can't be the only copy, and manual backups
 defeat the point. The owner made this the one exception to "no features during the trial".
 - **Chosen:** save on the phone first, then send the whole export over Tailscale (a private network between the owner's
@@ -16,7 +16,12 @@ defeat the point. The owner made this the one exception to "no features during t
 - **Limits:** the app must be open, and Tailscale and the laptop on, for a copy to arrive. Photos and drafts aren't sent.
 - **Steps:** 1 prove the connection (sends no data) · 2 send the data · 3 rehearse a restore · 4 run by itself.
   Stop after each for the owner. If Step 1 fails on the iPhone, rethink.
-- The data rules in CLAUDE.md change in Step 2, when data first leaves the phone.
+- **Step 1 passed (2026-12-01):** the installed iPhone app reached the laptop on Wi-Fi and cellular.
+- **Step 2:** the phone sends the whole text export; the laptop validates it and keeps a new dated file. A copy with
+  fewer records than the last healthy one is kept, marked `_FEWER`, and the phone warns. shortcut: every change makes a
+  file; thin out old ones if the folder grows past about 1 GB.
+- **Address per device:** it moved from settings to localStorage, so restoring a backup on another device can't start
+  sending from there. It must be typed once more after this update.
 
 ## 2026-11-29 — Phase 2a: Tomorrow's goals (planned, not built)
 Decided (owner):
