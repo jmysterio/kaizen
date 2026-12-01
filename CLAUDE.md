@@ -11,7 +11,8 @@ Full plan and reasoning: ARCHITECTURE.md, DESIGN_SYSTEM.md, DECISIONS.md. Status
 - `npm run dev` — dev server at http://localhost:5173/kaizen/
 - `npm test` — Vitest (data layer, migrations, backup)
 - `npm run e2e` — Playwright against the production build (iPhone 15 viewport)
-- `uv run --project receiver pytest receiver` — laptop receiver tests
+- `uv run --project receiver pytest receiver` — laptop receiver tests. The live receiver is an installed copy:
+  the owner reruns `receiver/install.ps1` after a receiver change is merged (receiver/GUIDE.md)
 - `npm run build` — type-check + build; `npx oxlint src` — lint
 - `npx impeccable detect http://localhost:5173/kaizen/#/<route>` — design lint on a running screen
 
@@ -23,7 +24,8 @@ Settings → Diagnostics replaces Safari Web Inspector. Deployed to GitHub Pages
 ## Data rules (critical)
 - Local-first: IndexedDB + Dexie. No cloud DB, analytics or telemetry. Data leaves the phone only as a copy to the
   owner's own laptop over their private network (`src/data/laptopSync.ts` → `receiver/`). Always save locally first.
-- The laptop keeps every copy as a new file, never overwriting or deleting. "Sent" is shown only when its SHA-256 matches.
+- The laptop keeps every copy as a new file, never overwriting or deleting; so does the portable drive.
+  "Sent" is shown only when its SHA-256 matches.
   Photos, `meta` and the laptop address are never sent. The address is per device (localStorage), never in a backup.
 - Only `src/data/**` touches Dexie. Screens import from `src/data/repos/*` (hooks + functions), never `db`.
 - Feature repos build on `makeRepo()` in `src/data/repo.ts`: UUID ids, createdAt/updatedAt, soft delete via `deletedAt`.

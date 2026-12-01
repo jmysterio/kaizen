@@ -6,7 +6,7 @@ Short log of significant choices and why. Newest first.
 New scope waits here until the owner ends the 2-week live-in. Then everything is sorted, sized and built in one batch.
 - _(none yet)_
 
-## 2026-12-01 — Copies of the data go to the owner's laptop (Steps 1–2 of 4)
+## 2026-12-01 — Copies of the data go to the owner's laptop (Steps 1–4 of 4)
 Why: the iPhone reports "Storage persisted: No" (2026-11-30), so the phone can't be the only copy, and manual backups
 defeat the point. The owner made this the one exception to "no features during the trial".
 - **Chosen:** save on the phone first, then send the whole export over Tailscale (a private network between the owner's
@@ -22,6 +22,13 @@ defeat the point. The owner made this the one exception to "no features during t
   file; thin out old ones if the folder grows past about 1 GB.
 - **Address per device:** it moved from settings to localStorage, so restoring a backup on another device can't start
   sending from there. It must be typed once more after this update.
+- **Step 2 passed (2026-12-01):** the installed iPhone app sent copies over cellular too, and older files stayed untouched.
+- **Step 3 (2026-12-01):** the newest laptop file, restored into an empty Kaizen, brought the entries back, and the
+  record counts the owner compared matched the phone.
+- **Step 4:** Task Scheduler keeps the receiver running and, separately, a check that leaves a Desktop warning after
+  3 quiet days and adds files to a portable drive. It runs from `%LOCALAPPDATA%\KaizenReceiver`, not the repo, so
+  switching branches can't break backups. shortcut: both use one Python install, so if that breaks, only the phone's
+  "Can't reach your laptop" says so. Guide: receiver/GUIDE.md.
 
 ## 2026-11-29 — Phase 2a: Tomorrow's goals (planned, not built)
 Decided (owner):

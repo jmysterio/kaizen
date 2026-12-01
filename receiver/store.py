@@ -6,6 +6,7 @@ import os
 from datetime import UTC, datetime
 from pathlib import Path
 
+DATA = Path.home() / "Documents" / "Input Data" / "kaizen"  # outside every repo, not synced by OneDrive
 KEY_TABLES = {"settings", "meta"}
 FLAG = "_FEWER"
 
@@ -46,6 +47,18 @@ def newest_healthy_count(files: list[Path]) -> int:
     return 0
 
 
+def write_once(path: Path, body: bytes) -> None:
+    """Writes and checks a side file first, so a half-written or wrong copy never has the final name."""
+    part = path.with_suffix(".part")
+    with open(part, "wb") as f:
+        f.write(body)
+        f.flush()
+        os.fsync(f.fileno())
+    if part.read_bytes() != body:
+        raise OSError("The saved copy does not match.")
+    os.rename(part, path)  # on Windows this refuses to replace an existing file
+
+
 def save(folder: Path, body: bytes) -> dict:
     data = validate(body)
     sha = hashlib.sha256(body).hexdigest()
@@ -57,16 +70,9 @@ def save(folder: Path, body: bytes) -> dict:
     result = {"sha256": sha, "records": records, "fewer": records < best, "laptopRecords": best}
 
     if files and hashlib.sha256(files[-1].read_bytes()).hexdigest() == sha:
-        return result  # same as the newest copy
+        os.utime(files[-1])  # same as the newest copy; check.py reads this time as "last heard from the phone"
+        return result
 
     stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H-%M-%S-%fZ")  # UTC, so names still sort when clocks change
-    path = folder / f"{stamp}_{sha[:12]}{FLAG if result['fewer'] else ''}.json"
-    part = path.with_suffix(".part")
-    with open(part, "xb") as f:
-        f.write(body)
-        f.flush()
-        os.fsync(f.fileno())
-    os.rename(part, path)  # on Windows this refuses to replace an existing file
-    if path.read_bytes() != body:
-        raise OSError("The saved copy does not match.")
+    write_once(folder / f"{stamp}_{sha[:12]}{FLAG if result['fewer'] else ''}.json", body)
     return result
