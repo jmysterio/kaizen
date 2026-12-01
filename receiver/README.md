@@ -5,11 +5,14 @@ checked and saved as a new file in `Documents\Input Data\kaizen`, never overwrit
 `_FEWER` in a name means that copy had fewer records than the last healthy one. Each file is a normal Kaizen backup:
 restore it with Settings → Restore.
 
-## Run it (PowerShell)
+## Run it by itself
+See [GUIDE.md](GUIDE.md): set-up, warnings, new phone, new laptop, portable drive.
+
+## Run it by hand (PowerShell)
 ```powershell
 uv run --project C:\Users\jorda\Documents\Repositories\kaizen\receiver python C:\Users\jorda\Documents\Repositories\kaizen\receiver\app.py
 ```
-It prints the laptop address. In a second window, once:
+Not while the Kaizen receiver task is on. It prints the laptop address. In a second window, once:
 ```powershell
 & "C:\Program Files\Tailscale\tailscale.exe" serve --bg 8787
 ```

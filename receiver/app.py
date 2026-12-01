@@ -14,7 +14,6 @@ import store
 APP_ORIGIN = "https://jmysterio.github.io"
 PORT = 8787
 MAX_BYTES = 10_000_000
-DATA = Path.home() / "Documents" / "Input Data" / "kaizen"  # outside every repo, not synced by OneDrive
 
 
 def tailscale_exe() -> str:
@@ -73,14 +72,20 @@ def create_app(host: str, owner: str, data: Path) -> FastAPI:
 def main() -> None:
     import uvicorn
 
+    if sys.stdout is None:  # started by Task Scheduler with pythonw, which has no window to print to
+        sys.stdout = sys.stderr = open(Path(__file__).with_name("receiver.log"), "w", buffering=1, encoding="utf-8")
     try:
-        out = subprocess.run([tailscale_exe(), "status", "--json"], capture_output=True, text=True, check=True, encoding="utf-8")
+        out = subprocess.run(
+            [tailscale_exe(), "status", "--json"],
+            capture_output=True, text=True, check=True, encoding="utf-8",
+            stdin=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
         host, owner = read_identity(json.loads(out.stdout))
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as e:
         sys.exit(f"Could not read Tailscale. Is it installed, running and signed in? ({type(e).__name__})")
     print(f"Laptop address for Kaizen: https://{host}")
-    print(f"Copies are saved in {DATA}")
-    uvicorn.run(create_app(host, owner, DATA), host="127.0.0.1", port=PORT, log_level="warning")
+    print(f"Copies are saved in {store.DATA}")
+    uvicorn.run(create_app(host, owner, store.DATA), host="127.0.0.1", port=PORT, log_level="warning")
 
 
 if __name__ == "__main__":

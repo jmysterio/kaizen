@@ -14,7 +14,7 @@ Dexie  src/data/db.ts                            (versioned schema + upgrades)
 IndexedDB on the device
    │  copy after each change (src/data/laptopSync.ts), one way, retried when the app is open
    ▼
-Tailscale Serve → receiver/ on the owner's laptop → dated files outside the repo
+Tailscale Serve → receiver/ on the owner's laptop → dated files outside the repo → portable drive (check.py)
 ```
 
 Shell: `src/app/Shell.tsx` (iPhone tab bar / desktop sidebar), `src/app/routes.tsx` (route table),
