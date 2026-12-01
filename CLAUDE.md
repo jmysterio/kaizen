@@ -11,6 +11,7 @@ Full plan and reasoning: ARCHITECTURE.md, DESIGN_SYSTEM.md, DECISIONS.md. Status
 - `npm run dev` — dev server at http://localhost:5173/kaizen/
 - `npm test` — Vitest (data layer, migrations, backup)
 - `npm run e2e` — Playwright against the production build (iPhone 15 viewport)
+- `uv run --project receiver pytest receiver` — laptop receiver tests
 - `npm run build` — type-check + build; `npx oxlint src` — lint
 - `npx impeccable detect http://localhost:5173/kaizen/#/<route>` — design lint on a running screen
 
@@ -36,7 +37,8 @@ Settings → Diagnostics replaces Safari Web Inspector. Deployed to GitHub Pages
 ## V1 scope — the six
 Today · Journal · Habits · Timer · Year Calendar · Weekly Review, plus a light goals layer
 (annual goals + weekly priorities), Settings, and the Tomorrow's goals and Morning pages below. Habit helpers come
-after v1. **The app is in its trial (2-week live-in): build no features until the owner ends it. Add new ideas to
+after v1. **The app is in its trial (2-week live-in): build no features until the owner ends it, except sending copies to the
+owner's laptop (DECISIONS.md, 2026-12-01). Add new ideas to
 "After the trial: ideas to review" in DECISIONS.md.**
 Everything else is backlog: monthly/quarterly/annual reviews,
 full goal cascade, Google Calendar, charts, push reminders, local speech-to-text, sync, voice inbox, LLM reviews.

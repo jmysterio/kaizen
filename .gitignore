@@ -29,3 +29,7 @@ playwright-report
 
 # Per-user Claude settings (impeccable hook lives here)
 .claude/settings.local.json
+
+# Python (receiver)
+__pycache__
+.venv
