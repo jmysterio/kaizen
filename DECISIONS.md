@@ -2,9 +2,13 @@
 
 Short log of significant choices and why. Newest first.
 
-## After the trial: ideas to review
-New scope waits here until the owner ends the 2-week live-in. Then everything is sorted, sized and built in one batch.
-- _(none yet)_
+## 2026-12-02 — Trial ended early; Phase 2a built
+- The owner ended the 2-week live-in early to build the remaining phases in order, and dropped explain-backs and
+  quizzes for this repo (learning moves to another project).
+- **Tomorrow's goals built** as planned below, with two choices made while building: each goal keeps the box it was
+  typed in (`slot`), so clearing one box never moves a tick to another goal; and only the latest unclosed earlier day
+  is shown, so a long gap shows one card, not a pile. Older unclosed days stay open (never "missed").
+- The owner removes the two temporary Evening reflection questions in Settings (they're the owner's data, not code).
 
 ## 2026-12-01 — Copies of the data go to the owner's laptop (Steps 1–4 of 4)
 Why: the iPhone reports "Storage persisted: No" (2026-11-30), so the phone can't be the only copy, and manual backups
@@ -30,7 +34,7 @@ defeat the point. The owner made this the one exception to "no features during t
   switching branches can't break backups. shortcut: both use one Python install, so if that breaks, only the phone's
   "Can't reach your laptop" says so. Guide: receiver/GUIDE.md.
 
-## 2026-11-29 — Phase 2a: Tomorrow's goals (planned, not built)
+## 2026-11-29 — Phase 2a: Tomorrow's goals (plan)
 Decided (owner):
 - **Up to three goals for tomorrow**, entered on the **Today screen in the evening**. No time, place or phone fields.
 - **Comes before Morning pages** (now Phase 2b), and **nothing is built until the owner ends the trial**. Until then,

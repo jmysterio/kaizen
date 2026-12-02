@@ -9,11 +9,9 @@ Everything is stored on your device. The only thing sent anywhere is a copy to y
 - ✅ **Phase 0 — Foundation:** data layer (all v1 tables), backup/restore, app shell, design tokens,
   offline PWA, diagnostics, tests, GitHub Pages deploy.
 - ✅ **Phase 1 — Daily core:** Journal, Habits, Timer (built in parallel) and the Today screen.
-- ⏭ **Now — 2-week live-in:** use it daily; log friction as journal entries tagged `#kaizen-app`.
-  Soak checks on day 1, 3, 7 go in DECISIONS.md. No features are built until the owner ends the trial; new ideas go to
-  "After the trial: ideas to review" in DECISIONS.md.
-- Then, in order:
-  - **Phase 2a — Tomorrow's goals:** set up to three goals the evening before; see and close them on Today.
+- ✅ **Laptop copies:** every change is sent to the owner's laptop over Tailscale (receiver/GUIDE.md).
+- ✅ **Phase 2a — Tomorrow's goals:** set up to three goals the evening before; see and close them on Today.
+- The trial ended early (2026-12-02). Next, in order:
   - **Phase 2b — Morning pages:** affirmation splash on opening, Affirmations page, 7 Habits page.
   - **Phase 3 — Year Calendar.**
   - **Phase 4 — Goals + Weekly Review.**

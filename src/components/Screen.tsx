@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { href } from '../app/router'
 
 /** Page frame: large serif title, optional action, content. Without a title it starts flush (Today, under its Hero). */
 export function Screen({ title, action, children }: { title?: string; action?: ReactNode; children: ReactNode }) {
@@ -22,4 +23,17 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 
 export function Placeholder({ phase }: { phase: string }) {
   return <p className="text-ink-muted">Arrives in {phase}.</p>
+}
+
+/** Titled glass block with an optional link on the right (Today's cards). */
+export function Section({ title, link, children }: { title: string; link?: [string, string]; children: ReactNode }) {
+  return (
+    <section className="glass mt-6 rounded-sheet p-4">
+      <div className="mb-3 flex items-baseline justify-between">
+        <h2 className="font-display text-xl">{title}</h2>
+        {link && <a href={href(link[0])} className="min-h-11 content-center text-sm text-ink-muted underline-offset-4 hover:underline">{link[1]}</a>}
+      </div>
+      {children}
+    </section>
+  )
 }
