@@ -2,6 +2,21 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-02 — Phase 4a: Goals built
+- **Annual goals** on a Goals page (under More): a title, "what does done look like", an optional role or area, an
+  optional target date, progress 0–100 and a status (active, done, dropped). One year at a time with the same year
+  switch as the Year page; done and dropped goals fold away. Delete asks first and suggests Dropped to keep history.
+- **Weekly priorities:** up to three a week on Today ("This week"), each optionally toward a goal. Stored in `tasks`
+  (`kind: 'weekly-priority'`, `week` = ISO week, `slot` 0–2) and saved with the same box-per-slot code as tomorrow's
+  goals. The week follows the goal day, so Monday 00:30 still belongs to the week that's ending. No carry-over: a new week starts
+  empty, and the Weekly Review (Phase 4b) is where next week gets planned.
+- **Time toward a goal:** the Timer and its entry form take an optional goal (`TimeEntry.goalId`); the running timer
+  says which. Totals per goal come with the Weekly Review.
+- **Year page:** active goals' target dates show in Coming up, on the grid (same bar as events, named for screen
+  readers) and on the day. Done and dropped goals leave the calendar.
+- No schema change: `goals`, `tasks.week` and `goalId` were in schema v1 from the start.
+- **Not included:** sub-goals, milestones, automatic progress from time or ticks, moving a goal to another year.
+
 ## 2026-12-02 — Phase 3: Year Calendar built
 - **What's on it:** events the owner adds (personal, trip, milestone, deadline; one day or a range, with a note), a
   "Coming up" list of the next five (a trip under way counts), and a mark on each day with a journal entry. Tapping a
