@@ -1,8 +1,9 @@
 import {
-  BookOpen, CalendarDays, Circle, Compass, Ellipsis, NotebookPen, Settings, Sun, Sunrise, Timer, type LucideIcon,
+  BookOpen, CalendarDays, Circle, Compass, Ellipsis, NotebookPen, Settings, Sun, Sunrise, Target, Timer, type LucideIcon,
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { CalendarScreen } from '../features/calendar/CalendarScreen'
+import { GoalsScreen } from '../features/goals/GoalsScreen'
 import { HabitsScreen } from '../features/habits/HabitsScreen'
 import { JournalScreen } from '../features/journal/JournalScreen'
 import { AffirmationsScreen, SevenHabitsScreen } from '../features/morning/MorningPages'
@@ -30,6 +31,7 @@ export const ROUTES: Route[] = [
   { id: 'timer', label: 'Timer', icon: Timer, screen: TimerScreen, tab: true },
   { id: 'affirmations', label: 'Affirmations', icon: Sunrise, screen: AffirmationsScreen, more: true },
   { id: 'seven-habits', label: '7 Habits', icon: Compass, screen: SevenHabitsScreen, more: true },
+  { id: 'goals', label: 'Goals', icon: Target, screen: GoalsScreen, more: true },
   { id: 'calendar', label: 'Year', icon: CalendarDays, screen: CalendarScreen, more: true },
   { id: 'review', label: 'Weekly Review', icon: BookOpen, screen: ReviewScreen, more: true },
   { id: 'settings', label: 'Settings', icon: Settings, screen: SettingsScreen, more: true },

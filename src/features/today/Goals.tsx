@@ -102,13 +102,17 @@ function CloseForm({ date, goals, done }: { date: DateKey; goals: Task[]; done: 
 
 const circle = 'grid size-9 shrink-0 place-items-center rounded-full border'
 
-function OpenGoal({ goal }: { goal: Task }) {
+/** A tickable task (daily goal or weekly priority). `detail` is a quiet second line. */
+export function OpenGoal({ goal, detail }: { goal: Task; detail?: string }) {
   return (
     <button aria-pressed={goal.done} onClick={() => void toggleGoal(goal.id)} className="group flex min-h-11 w-full items-center gap-3 text-left">
       <span aria-hidden className={`${circle} border-ink-muted text-on-accent transition-colors duration-200 group-aria-pressed:border-accent group-aria-pressed:bg-accent`}>
         {goal.done && <Check size={20} strokeWidth={1.75} />}
       </span>
-      <span className="min-w-0 flex-1 break-words">{goal.title}</span>
+      <span className="min-w-0 flex-1 break-words">
+        {goal.title}
+        {detail && <span className="block text-sm text-ink-muted">{detail}</span>}
+      </span>
     </button>
   )
 }
