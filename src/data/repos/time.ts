@@ -16,7 +16,7 @@ const open = (db: KaizenDB) => db.timeEntries.where('isOpen').equals(1).filter((
 const stopChanges = (e: TimeEntry, now: number): Partial<TimeEntry> => ({ endedAt: e.pausedAt ?? now, pausedAt: null, isOpen: 0 })
 
 /** Starting while a timer is open is a switch: stop it and start the new one in one transaction. */
-export const startTimer = (activity: string, habitId?: string, db: KaizenDB = sharedDb) =>
+export const startTimer = (activity: string, link: Pick<TimeEntry, 'habitId' | 'goalId'> = {}, db: KaizenDB = sharedDb) =>
   db.transaction('rw', db.timeEntries, async () => {
     const name = activity.trim()
     if (!name) throw new Error('Name the activity.')
@@ -24,7 +24,7 @@ export const startTimer = (activity: string, habitId?: string, db: KaizenDB = sh
     const cur = await open(db)
     const repo = makeRepo(db.timeEntries)
     if (cur) await repo.update(cur.id, stopChanges(cur, now))
-    return repo.create({ activity: name, habitId, startedAt: now, endedAt: null, pausedAt: null, pausedMs: 0, isOpen: 1 })
+    return repo.create({ activity: name, ...link, startedAt: now, endedAt: null, pausedAt: null, pausedMs: 0, isOpen: 1 })
   })
 
 const withOpen = (fn: (e: TimeEntry, now: number) => Partial<TimeEntry> | null, db: KaizenDB) =>
@@ -46,21 +46,21 @@ async function checkRange(start: number, end: number, db: KaizenDB, ignoreId?: s
   if (cur && cur.id !== ignoreId && start < Date.now() && end > cur.startedAt) throw new Error('Overlaps the running timer.')
 }
 
-export const addManualEntry = (activity: string, startedAt: number, endedAt: number, db: KaizenDB = sharedDb) =>
+export const addManualEntry = (activity: string, startedAt: number, endedAt: number, goalId?: string, db: KaizenDB = sharedDb) =>
   db.transaction('rw', db.timeEntries, async () => {
     if (!activity.trim()) throw new Error('Name the activity.')
     await checkRange(startedAt, endedAt, db)
-    return makeRepo(db.timeEntries).create({ activity: activity.trim(), startedAt, endedAt, pausedAt: null, pausedMs: 0, isOpen: 0 })
+    return makeRepo(db.timeEntries).create({ activity: activity.trim(), startedAt, endedAt, pausedAt: null, pausedMs: 0, isOpen: 0, ...(goalId && { goalId }) })
   })
 
 /** Editing a finished entry's times resets its pause time (the range is now the truth). */
-export const editEntry = (id: string, activity: string, startedAt: number, endedAt: number, db: KaizenDB = sharedDb) =>
+export const editEntry = (id: string, activity: string, startedAt: number, endedAt: number, goalId?: string, db: KaizenDB = sharedDb) =>
   db.transaction('rw', db.timeEntries, async () => {
     if (!activity.trim()) throw new Error('Name the activity.')
     const cur = await db.timeEntries.get(id)
     if (!cur || cur.deletedAt || cur.isOpen) throw new Error('Stop the timer before editing it.')
     await checkRange(startedAt, endedAt, db, id)
-    await makeRepo(db.timeEntries).update(id, { activity: activity.trim(), startedAt, endedAt, pausedMs: 0 })
+    await makeRepo(db.timeEntries).update(id, { activity: activity.trim(), startedAt, endedAt, pausedMs: 0, goalId: goalId || undefined })
   })
 
 /** Deleting the open timer also closes it, so the "one open entry" index stays honest. */
