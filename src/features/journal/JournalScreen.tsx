@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { href } from '../../app/router'
 import { Search } from 'lucide-react'
 import { Card, Screen } from '../../components/Screen'
 import { SyncStatus } from '../../components/SyncStatus'
 import { primary, quiet } from '../../components/styles'
-import { toDateKey } from '../../data/dates'
+import { fromDateKey, isEvening, toDateKey } from '../../data/dates'
 import {
   answersOf, createEntry, isEmpty, matches, removeEntry, suggestedFormId, updateEntry, useEntries, useForms,
   type EntryContent,
@@ -71,9 +72,12 @@ function Notes({ value, guided, onChange }: { value: string; guided: boolean; on
 function Composer() {
   const forms = useForms().filter((f) => f.questions.length)
   const [draft, setDraft] = useState(loadDraft)
+  /** After a save: 'plan' also offers tomorrow's goals (an evening reflection, in the evening). */
+  const [saved, setSaved] = useState<'saved' | 'plan' | null>(null)
   const change = (d: Draft) => {
     setDraft(d)
     saveDraft(d)
+    setSaved(null)
   }
   const formId = draft.formId === undefined ? suggestedFormId(forms) : draft.formId
   const form = forms.find((f) => f.id === formId)
@@ -87,6 +91,7 @@ function Composer() {
   const save = async () => {
     await createEntry(content)
     change({ ...blank, formId: draft.formId })
+    setSaved(form?.id === 'evening' && isEvening(new Date()) ? 'plan' : 'saved')
   }
 
   const choices = [...forms.map((f) => ({ id: f.id as string | null, name: f.name })), { id: null, name: 'Free write' }]
@@ -117,7 +122,13 @@ function Composer() {
         )}
         <Notes value={draft.text} guided={!!form} onChange={(text) => change({ ...draft, text })} />
       </div>
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex items-center justify-end gap-3">
+        {saved && (
+          <p role="status" className="mr-auto text-sm text-ink-muted">
+            Saved.{' '}
+            {saved === 'plan' && <a href={href('today')} className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Plan tomorrow</a>}
+          </p>
+        )}
         <button className={primary} disabled={isEmpty(content)} onClick={save}>Save entry</button>
       </div>
     </Card>
@@ -202,8 +213,7 @@ function Entry({ entry }: { entry: JournalEntry }) {
 
 const heading = (date: string) => {
   if (date === toDateKey()) return 'Today'
-  const [y, m, d] = date.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  return fromDateKey(date).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 export function JournalScreen() {

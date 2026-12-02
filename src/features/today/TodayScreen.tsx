@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { href } from '../../app/router'
 import { Hero } from '../../components/Hero'
-import { Screen } from '../../components/Screen'
+import { Screen, Section } from '../../components/Screen'
 import { SyncStatus } from '../../components/SyncStatus'
 import { primary, quiet } from '../../components/styles'
 import { toDateKey } from '../../data/dates'
@@ -10,6 +10,7 @@ import { useEntries } from '../../data/repos/journal'
 import { useActiveTimer, useTodayTotal } from '../../data/repos/time'
 import { HabitRow } from '../habits/HabitsScreen'
 import { Running } from '../timer/TimerScreen'
+import { Goals } from './Goals'
 
 const QUESTIONS = [
   'What is one small thing you can do better today than yesterday?',
@@ -26,20 +27,19 @@ const dur = (ms: number) => {
   return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`
 }
 
-function Section({ title, link, children }: { title: string; link?: [string, string]; children: React.ReactNode }) {
-  return (
-    <section className="glass mt-6 rounded-sheet p-4">
-      <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="font-display text-xl">{title}</h2>
-        {link && <a href={href(link[0])} className="min-h-11 content-center text-sm text-ink-muted underline-offset-4 hover:underline">{link[1]}</a>}
-      </div>
-      {children}
-    </section>
-  )
+export function TodayScreen() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    // Read the clock again when the app comes back, so last night's screen doesn't greet a new morning.
+    const back = () => document.visibilityState === 'visible' && setNow(new Date())
+    document.addEventListener('visibilitychange', back)
+    return () => document.removeEventListener('visibilitychange', back)
+  }, [])
+  // A new date remounts everything, so habits, time and journal counts read the new day too.
+  return <Today key={toDateKey(now)} now={now} />
 }
 
-export function TodayScreen() {
-  const [now] = useState(() => new Date())
+function Today({ now }: { now: Date }) {
   const dayOfYear = Math.floor((+now - +new Date(now.getFullYear(), 0, 0)) / 86_400_000)
   const habits = useTodayHabits()?.filter((r) => r.dueToday)
   const timer = useActiveTimer()
@@ -58,6 +58,8 @@ export function TodayScreen() {
       </Hero>
 
       <SyncStatus />
+
+      <Goals now={now} />
 
       <Section
         title="Habits"

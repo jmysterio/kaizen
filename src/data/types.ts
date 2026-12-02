@@ -79,11 +79,17 @@ export interface Goal extends Base {
 
 export interface Task extends Base {
   title: string
-  kind: 'task' | 'weekly-priority'
+  kind: 'task' | 'weekly-priority' | 'daily-goal'
   date?: DateKey
   /** ISO week, e.g. `2027-W03`. */
   week?: string
   done: boolean
+  /** Daily goals: which of the three boxes (0–2) it was typed in. */
+  slot?: number
+  /** Daily goals: when the day was closed. Closed and not done means missed. */
+  closedAt?: number
+  /** Daily goals: the answer to "What got in the way?" */
+  note?: string
 }
 
 export interface CalendarEvent extends Base {

@@ -46,7 +46,7 @@ Shell: `src/app/Shell.tsx` (iPhone tab bar / desktop sidebar), `src/app/routes.t
 | habitCompletions | id, habitId, date, [habitId+date] | `habitId`, `date`, `level` minimum/target, `note?` |
 | timeEntries | id, startedAt, isOpen | `activity`, `habitId?`, `startedAt`, `endedAt`, `pausedAt`, `pausedMs`, `isOpen` |
 | goals | id, year | `title`, `description?`, `category?`, `year`, `targetDate?`, `status`, `progress` 0–100 |
-| tasks | id, date, week | `title`, `kind` task/weekly-priority, `date?`, `week?` (ISO `2027-W03`), `done` |
+| tasks | id, date, week | `title`, `kind` task/weekly-priority/daily-goal, `date?`, `week?` (ISO `2027-W03`), `done`; daily goals add `slot` (0–2), `closedAt?`, `note?` |
 | events | id, startDate | `title`, `category` personal/trip/milestone/deadline, `startDate`, `endDate?`, `note?` |
 | reviews | id, [period+periodKey] | `period` week, `periodKey`, `answers` |
 | settings | key | `{ key, value }` (theme, …) |

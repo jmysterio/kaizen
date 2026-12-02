@@ -42,9 +42,8 @@ Settings → Diagnostics replaces Safari Web Inspector. Deployed to GitHub Pages
 ## V1 scope — the six
 Today · Journal · Habits · Timer · Year Calendar · Weekly Review, plus a light goals layer
 (annual goals + weekly priorities), Settings, and the Tomorrow's goals and Morning pages below. Habit helpers come
-after v1. **The app is in its trial (2-week live-in): build no features until the owner ends it, except sending copies to the
-owner's laptop (DECISIONS.md, 2026-12-01). Add new ideas to
-"After the trial: ideas to review" in DECISIONS.md.**
+after v1. The owner ended the trial early on 2026-12-02 to build the remaining phases in order (README status).
+**No explain-backs, quizzes or hands-on tasks in this repo** (owner's decision, 2026-12-02); its old quiz records stay.
 Everything else is backlog: monthly/quarterly/annual reviews,
 full goal cascade, Google Calendar, charts, push reminders, local speech-to-text, sync, voice inbox, LLM reviews.
 
@@ -56,8 +55,8 @@ full goal cascade, Google Calendar, charts, push reminders, local speech-to-text
 - YEAR CALENDAR: purpose-built, no stock month widget. 12 months on desktop; compact scrollable year on iPhone.
 - WEEKLY REVIEW: original prompts inspired by Covey's 7 Habits and Atomic Habits' four laws (never book
   passages); exports a markdown "review packet".
-- TOMORROW'S GOALS (Phase 2a): up to three goals entered on Today the evening before, shown first the next day, closed
-  that evening. Build plan in DECISIONS.md (2026-11-29).
+- TOMORROW'S GOALS (Phase 2a, built): up to three goals entered on Today the evening before, shown first the next day,
+  closed that evening. `tasks` rows with `kind: 'daily-goal'`; a goal day runs 4 AM to 4 AM (`goalDay` in dates.ts).
 - MORNING PAGES (Phase 2b): splash with one affirmation when the app opens, brief and dismissed by a tap; Affirmations
   page (all 10); 7 Habits page (original summary of each habit, with "add a habit"). Static content, no new table.
 - HABIT HELPERS (Phase 6, after Goals): suggest calendar events from goals, tasks, habits and daily input; suggest ways
