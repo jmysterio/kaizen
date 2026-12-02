@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('timer survives close and reopen, excludes pause, never overlaps', async ({ page }) => {
   await page.clock.install({ time: new Date(2027, 0, 5, 12, 0, 0) })

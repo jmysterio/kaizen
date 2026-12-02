@@ -5,6 +5,7 @@ import { ROUTES } from './routes'
 import { href, useRoute } from './router'
 import { applyTheme, useTheme } from './theme'
 import { usePhoto } from '../data/repos/photos'
+import { Splash } from '../features/morning/Splash'
 
 export function Shell() {
   const routeId = useRoute()
@@ -79,6 +80,8 @@ export function Shell() {
           ))}
         </ul>
       </nav>
+
+      <Splash />
     </div>
   )
 }

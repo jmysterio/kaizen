@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 // January 2030: the 7th is a Monday. Local time.
 const at = (day: number, hour: number) => new Date(2030, 0, day, hour)

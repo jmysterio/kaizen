@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 const ADDRESS = 'https://laptop.example.ts.net'
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' }

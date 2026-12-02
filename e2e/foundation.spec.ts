@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import fixture from '../src/data/__fixtures__/v1.json' with { type: 'json' }
 
 test('shell navigates between tabs', async ({ page }) => {
