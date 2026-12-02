@@ -52,7 +52,8 @@ full goal cascade, Google Calendar, charts, push reminders, local speech-to-text
 - HABITS: daily/weekly/custom; minimum + target (e.g. guitar 5/20 min); completions, streaks, consistency;
   stacking note. Reward consistency over perfection.
 - TIMER: start/stop/pause/resume/switch, manual entries, daily/weekly totals, optional habit/goal link.
-- YEAR CALENDAR: purpose-built, no stock month widget. 12 months on desktop; compact scrollable year on iPhone.
+- YEAR CALENDAR (Phase 3, built): purpose-built, no stock month widget. 12 months (two columns on desktop, scrolling on
+  iPhone) on solid cards, Monday first; events from `src/data/repos/calendar.ts`; a day shows its events and log.
 - WEEKLY REVIEW: original prompts inspired by Covey's 7 Habits and Atomic Habits' four laws (never book
   passages); exports a markdown "review packet".
 - TOMORROW'S GOALS (Phase 2a, built): up to three goals entered on Today the evening before, shown first the next day,

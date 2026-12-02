@@ -41,7 +41,7 @@ Steps 1–3 feed the mind, step 4 records the truth, and steps 5–6 turn that t
 
 | Question | Philosophy | Where in Kaizen | Status |
 |---|---|---|---|
-| 1. This year | Covey: begin with the end in mind | Annual goals · Year Calendar | Phases 3–4 |
+| 1. This year | Covey: begin with the end in mind | Annual goals · Year Calendar | Calendar ✅ Built · goals Phase 4 |
 | 2. This week | Covey: first things first | Weekly priorities · Weekly Review | Phase 4 |
 | 3. Today | Covey + Atomic Habits | Today screen · habits due · Morning intentions | ✅ Built |
 | 3. Today: goals set the night before | Covey: begin with the end in mind | Tomorrow's goals on Today | ✅ Built |
