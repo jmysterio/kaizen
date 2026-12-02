@@ -10,6 +10,12 @@ export const fromDateKey = (key: DateKey) => {
   return new Date(y, m - 1, d)
 }
 
+/** A month for a Monday-first grid: the blank cells before the 1st, then every day's key. `month` is 0–11. */
+export const monthDays = (year: number, month: number) => ({
+  blanks: (new Date(year, month, 1).getDay() + 6) % 7,
+  days: Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => toDateKey(new Date(year, month, i + 1))),
+})
+
 /** A goal day runs from 4 AM to 4 AM, so at 00:30 the evening (and its goals) still belongs to yesterday. */
 const DAY_STARTS = 4
 

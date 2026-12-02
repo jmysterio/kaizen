@@ -2,6 +2,14 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-02 — Phase 3: Year Calendar built
+- **What's on it:** events the owner adds (personal, trip, milestone, deadline; one day or a range, with a note), a
+  "Coming up" list of the next five (a trip under way counts), and a mark on each day with a journal entry. Tapping a
+  day shows its events plus counts of journal entries, habits done and goals done. Annual goals join in Phase 4.
+- **Layout:** the 12 months scroll on iPhone and sit two across on desktop, on solid cards (no photo behind the grid,
+  per the design file). Weeks start on Monday, like the Timer's weekly totals. Markers differ by shape, not only colour.
+- **Not included:** repeating events, reminders, Google Calendar, jumping to the current month on open.
+
 ## 2026-12-02 — Phase 2b: Morning pages built
 - **Splash:** on launch and on returning after 30+ minutes away; a tap skips it; never the same affirmation twice in a
   row; fades in, and reduced motion turns the fade off. Never shown over Settings, where restores happen (the app has
