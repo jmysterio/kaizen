@@ -2,6 +2,16 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-02 — Phase 2b: Morning pages built
+- **Splash:** on launch and on returning after 30+ minutes away; a tap skips it; never the same affirmation twice in a
+  row; fades in, and reduced motion turns the fade off. Never shown over Settings, where restores happen (the app has
+  no full-screen error view to protect).
+- **Changed from the plan:** "about 3 seconds" became "long enough to read": 0.3 s a word, at least 3 s (the longest
+  affirmation stays about 8 s). Three seconds isn't enough to read 27 words.
+- Affirmations are labelled "Inspired by Marcus Aurelius", because they're modern paraphrases. 7 Habits summaries are
+  written fresh; each has a suggested habit that opens the normal habit form, prefilled.
+- Both pages live under More. Playwright tests use a fixture that taps past the splash.
+
 ## 2026-12-02 — Trial ended early; Phase 2a built
 - The owner ended the 2-week live-in early to build the remaining phases in order, and dropped explain-backs and
   quizzes for this repo (learning moves to another project).

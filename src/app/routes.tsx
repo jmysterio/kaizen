@@ -1,8 +1,11 @@
-import { BookOpen, CalendarDays, Circle, Ellipsis, NotebookPen, Settings, Sun, Timer, type LucideIcon } from 'lucide-react'
+import {
+  BookOpen, CalendarDays, Circle, Compass, Ellipsis, NotebookPen, Settings, Sun, Sunrise, Timer, type LucideIcon,
+} from 'lucide-react'
 import type { ComponentType } from 'react'
 import { CalendarScreen } from '../features/calendar/CalendarScreen'
 import { HabitsScreen } from '../features/habits/HabitsScreen'
 import { JournalScreen } from '../features/journal/JournalScreen'
+import { AffirmationsScreen, SevenHabitsScreen } from '../features/morning/MorningPages'
 import { MoreScreen } from '../features/more/MoreScreen'
 import { ReviewScreen } from '../features/review/ReviewScreen'
 import { SettingsScreen } from '../features/settings/SettingsScreen'
@@ -25,6 +28,8 @@ export const ROUTES: Route[] = [
   { id: 'journal', label: 'Journal', icon: NotebookPen, screen: JournalScreen, tab: true },
   { id: 'habits', label: 'Habits', icon: Circle, screen: HabitsScreen, tab: true },
   { id: 'timer', label: 'Timer', icon: Timer, screen: TimerScreen, tab: true },
+  { id: 'affirmations', label: 'Affirmations', icon: Sunrise, screen: AffirmationsScreen, more: true },
+  { id: 'seven-habits', label: '7 Habits', icon: Compass, screen: SevenHabitsScreen, more: true },
   { id: 'calendar', label: 'Year', icon: CalendarDays, screen: CalendarScreen, more: true },
   { id: 'review', label: 'Weekly Review', icon: BookOpen, screen: ReviewScreen, more: true },
   { id: 'settings', label: 'Settings', icon: Settings, screen: SettingsScreen, more: true },

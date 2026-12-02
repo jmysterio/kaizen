@@ -102,8 +102,9 @@ export function HabitRow({ r, edit }: { r: TodayHabit; edit: () => void }) {
   )
 }
 
-function HabitForm({ habit, done }: { habit?: Habit; done: () => void }) {
-  const [name, setName] = useState(habit?.name ?? '')
+/** `name` prefills a new habit (the 7 Habits page). `done(true)` means it was saved. */
+export function HabitForm({ habit, name: suggested, done }: { habit?: Habit; name?: string; done: (saved?: boolean) => void }) {
+  const [name, setName] = useState(habit?.name ?? suggested ?? '')
   const [frequency, setFrequency] = useState<Habit['frequency']>(habit?.frequency ?? 'daily')
   const [times, setTimes] = useState(habit?.timesPerWeek ?? 3)
   const [days, setDays] = useState<number[]>(habit?.daysOfWeek ?? [1, 3, 5])
@@ -124,7 +125,7 @@ function HabitForm({ habit, done }: { habit?: Habit; done: () => void }) {
     }
     if (habit) await updateHabit(habit.id, data)
     else await createHabit(data)
-    done()
+    done(true)
   }
 
   return (
@@ -201,9 +202,9 @@ function HabitForm({ habit, done }: { habit?: Habit; done: () => void }) {
 
       <div className="flex flex-wrap gap-2 pt-2">
         <button type="submit" className={primary} disabled={!valid}>Save</button>
-        <button type="button" className={quiet} onClick={done}>Cancel</button>
+        <button type="button" className={quiet} onClick={() => done()}>Cancel</button>
         {habit && (
-          <button type="button" className={`${quiet} ml-auto`} onClick={() => archiveHabit(habit.id).then(done)}>
+          <button type="button" className={`${quiet} ml-auto`} onClick={() => archiveHabit(habit.id).then(() => done())}>
             Archive
           </button>
         )}

@@ -11,8 +11,8 @@ Everything is stored on your device. The only thing sent anywhere is a copy to y
 - ✅ **Phase 1 — Daily core:** Journal, Habits, Timer (built in parallel) and the Today screen.
 - ✅ **Laptop copies:** every change is sent to the owner's laptop over Tailscale (receiver/GUIDE.md).
 - ✅ **Phase 2a — Tomorrow's goals:** set up to three goals the evening before; see and close them on Today.
+- ✅ **Phase 2b — Morning pages:** affirmation splash on opening, Affirmations page, 7 Habits page.
 - The trial ended early (2026-12-02). Next, in order:
-  - **Phase 2b — Morning pages:** affirmation splash on opening, Affirmations page, 7 Habits page.
   - **Phase 3 — Year Calendar.**
   - **Phase 4 — Goals + Weekly Review.**
   - **Phase 5 — Hardening.**

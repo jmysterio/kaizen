@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('create, complete minimum, upgrade to target, persists on reload, archive', async ({ page }) => {
   await page.goto('./#/habits')
