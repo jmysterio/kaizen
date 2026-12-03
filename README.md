@@ -14,8 +14,9 @@ Everything is stored on your device. The only thing sent anywhere is a copy to y
 - ✅ **Phase 2b — Morning pages:** affirmation splash on opening, Affirmations page, 7 Habits page.
 - ✅ **Phase 3 — Year Calendar:** events (trips, milestones, deadlines) on a scrollable year, coming up, and each day's log.
 - ✅ **Phase 4a — Goals:** annual goals, up to three weekly priorities on Today, time toward a goal, goal dates on the Year page.
+- ✅ **Phase 4b — Weekly Review:** the week in numbers, look-back questions saved as you type, next week's priorities,
+  and a Markdown review packet to copy or save.
 - The trial ended early (2026-12-02). Next, in order:
-  - **Phase 4b — Weekly Review.**
   - **Phase 5 — Hardening.**
   - **Phase 6 — Habit helpers:** suggested calendar events and ideas for stopping bad habits.
 

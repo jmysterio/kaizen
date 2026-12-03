@@ -48,7 +48,7 @@ Shell: `src/app/Shell.tsx` (iPhone tab bar / desktop sidebar), `src/app/routes.t
 | goals | id, year | `title`, `description?`, `category?`, `year`, `targetDate?`, `status`, `progress` 0–100 |
 | tasks | id, date, week | `title`, `kind` task/weekly-priority/daily-goal, `date?`, `week?` (ISO `2027-W03`), `done`; daily goals and weekly priorities add `slot` (0–2); daily goals add `closedAt?`, `note?`; priorities may carry `goalId` |
 | events | id, startDate | `title`, `category` personal/trip/milestone/deadline, `startDate`, `endDate?`, `note?` |
-| reviews | id, [period+periodKey] | `period` week, `periodKey`, `answers` |
+| reviews | id, [period+periodKey] | `period` week, `periodKey` (ISO week), `answers` {question wording: answer} |
 | settings | key | `{ key, value }` (theme, …) |
 | meta | key | `{ key, value }` (lastBackupAt, errors) |
 
