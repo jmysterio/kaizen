@@ -36,6 +36,9 @@ Shell: `src/app/Shell.tsx` (iPhone tab bar / desktop sidebar), `src/app/routes.t
   (failure = no change). Merge keeps whichever copy has the newer `updatedAt`.
 - **Persistence:** `navigator.storage.persist()` is requested on launch. Status shows in Settings → Diagnostics,
   with storage use, record counts, last backup, build time and the last 20 errors.
+- **When something fails:** each page sits in an error boundary (`src/components/Errors.tsx`), so a crash shows a
+  message with a link to Settings instead of a blank app. A failed action nobody handled (a promise rejection, such
+  as a save the device refused) shows a notice above the tab bar. Both are logged to Diagnostics.
 
 ## Database schema (v1)
 

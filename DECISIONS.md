@@ -2,6 +2,20 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-03 — Phase 5: Hardening
+- **Audit** (`/ponytail-audit`, whole repo and receiver): two bugs, three gaps, one unused function. Fixed:
+  - A crash on one page blanked the whole app, Settings included. Pages now have an error boundary with a link to
+    Settings and Reload; the error goes to Diagnostics.
+  - A failed action nobody handled (an unhandled promise rejection, such as a refused save) did nothing visible. It
+    now shows a notice above the tab bar. Ordinary window errors are only logged, as before.
+  - The journal forms editor showed the stored copy while you typed, so the cursor jumped to the end and fast
+    typing lost letters. It now shows your own edits while you're in it.
+  - A backup made by the app is now tested restoring into a fresh install (a new browser profile), journal, habits,
+    goals and review answers included. `getForms` was unused and is gone.
+- **Left for the owner:** habits and journal entries change day at midnight, while tomorrow's goals and weekly
+  priorities change at 4 AM. A habit ticked at 00:30 counts for the new day. Changing it changes what streaks show.
+- **Still to do on the iPhone:** reinstall and restore (Soak test results below).
+
 ## 2026-12-03 — Phase 4b: Weekly Review built
 - **Which week:** on Monday and Tuesday the review opens on last week, otherwise on this week (both by goal day, so
   Monday 2 AM is still Sunday). Arrows step back through older weeks; there is no next week to review.
