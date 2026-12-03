@@ -4,6 +4,12 @@ import { db as sharedDb, type KaizenDB } from '../db'
 import { makeRepo } from '../repo'
 import type { TimeEntry } from '../types'
 
+/** `45m` or `2h 5m`. */
+export const dur = (ms: number) => {
+  const m = Math.round(ms / 60000)
+  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`
+}
+
 /** Elapsed ms, from timestamps only. Pause time is excluded. */
 export const elapsed = (e: TimeEntry, now = Date.now()) =>
   Math.max(0, (e.endedAt ?? e.pausedAt ?? now) - e.startedAt - e.pausedMs)

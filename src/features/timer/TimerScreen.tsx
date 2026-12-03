@@ -5,7 +5,7 @@ import { primary, quiet } from '../../components/styles'
 import { toDateKey } from '../../data/dates'
 import { useAllGoals } from '../../data/repos/goals'
 import {
-  addManualEntry, editEntry, elapsed, pauseTimer, removeEntry, resumeTimer, startTimer, stopTimer,
+  addManualEntry, dur, editEntry, elapsed, pauseTimer, removeEntry, resumeTimer, startTimer, stopTimer,
   useActiveTimer, useNow, useRecentActivities, useTodayEntries, useWeekTotals,
 } from '../../data/repos/time'
 import type { TimeEntry } from '../../data/types'
@@ -17,10 +17,6 @@ const clock = (ms: number) => {
   const s = Math.floor(ms / 1000)
   const p = (n: number) => String(n).padStart(2, '0')
   return `${Math.floor(s / 3600)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`
-}
-const dur = (ms: number) => {
-  const m = Math.round(ms / 60000)
-  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`
 }
 const hhmm = (t: number) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 // datetime-local wants local `YYYY-MM-DDTHH:mm`

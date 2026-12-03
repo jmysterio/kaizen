@@ -7,7 +7,7 @@ import { primary, quiet } from '../../components/styles'
 import { fromDateKey, goalDay, isoWeek, toDateKey } from '../../data/dates'
 import { useTodayHabits } from '../../data/repos/habits'
 import { useEntries } from '../../data/repos/journal'
-import { useActiveTimer, useTodayTotal } from '../../data/repos/time'
+import { dur, useActiveTimer, useTodayTotal } from '../../data/repos/time'
 import { Priorities } from '../goals/Priorities'
 import { HabitRow } from '../habits/HabitsScreen'
 import { Running } from '../timer/TimerScreen'
@@ -22,11 +22,6 @@ const QUESTIONS = [
   'Who could you help today?',
   'What will you do today to rest and recharge?',
 ]
-
-const dur = (ms: number) => {
-  const m = Math.round(ms / 60000)
-  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`
-}
 
 export function TodayScreen() {
   const [now, setNow] = useState(() => new Date())
