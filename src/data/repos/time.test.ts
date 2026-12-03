@@ -55,21 +55,21 @@ describe('timer', () => {
 
 describe('manual entries', () => {
   it('validates end after start', async () => {
-    await expect(addManualEntry('X', t(9), t(9), db)).rejects.toThrow('End must be after start')
+    await expect(addManualEntry('X', t(9), t(9), undefined, db)).rejects.toThrow('End must be after start')
   })
 
   it('rejects overlap with the open timer but allows earlier ranges', async () => {
     await startTimer('Run', undefined, db)
-    await expect(addManualEntry('X', t(11, 30), t(12, 30), db)).rejects.toThrow('Overlaps')
-    await expect(addManualEntry('X', t(9), t(10), db)).resolves.toBeTruthy()
+    await expect(addManualEntry('X', t(11, 30), t(12, 30), undefined, db)).rejects.toThrow('Overlaps')
+    await expect(addManualEntry('X', t(9), t(10), undefined, db)).resolves.toBeTruthy()
   })
 
   it('edits and soft-deletes; deleting the open timer closes it', async () => {
-    const m = await addManualEntry('X', t(9), t(10), db)
-    await editEntry(m.id, 'Y', t(9), t(11), db)
+    const m = await addManualEntry('X', t(9), t(10), undefined, db)
+    await editEntry(m.id, 'Y', t(9), t(11), undefined, db)
     expect(elapsed((await db.timeEntries.get(m.id))!)).toBe(120 * MIN)
     const run = await startTimer('Run', undefined, db)
-    await expect(editEntry(run.id, 'Run', t(8), t(9), db)).rejects.toThrow('Stop the timer')
+    await expect(editEntry(run.id, 'Run', t(8), t(9), undefined, db)).rejects.toThrow('Stop the timer')
     await removeEntry(run.id, db)
     expect(await openCount()).toBe(0)
     expect((await db.timeEntries.get(run.id))?.deletedAt).toBeTruthy()

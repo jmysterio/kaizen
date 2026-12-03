@@ -29,3 +29,10 @@ export const planDate = (now: Date) =>
 
 /** 5 PM to 4 AM: plan tomorrow and close today. */
 export const isEvening = (now: Date) => now.getHours() >= 17 || now.getHours() < DAY_STARTS
+
+/** ISO week key, e.g. `2027-W03`. Weeks start on Monday; week 1 holds the year's first Thursday. */
+export const isoWeek = (d: Date) => {
+  const thursday = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - ((d.getDay() + 6) % 7))
+  const dayOfYear = Math.round((+thursday - +new Date(thursday.getFullYear(), 0, 1)) / 86_400_000)
+  return `${thursday.getFullYear()}-W${String(Math.floor(dayOfYear / 7) + 1).padStart(2, '0')}`
+}

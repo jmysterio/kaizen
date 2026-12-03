@@ -26,15 +26,27 @@ export const saveGoals = (date: DateKey, boxes: string[], db = shared) =>
     if (!titles.some(Boolean)) throw new Error('Write at least one goal.')
     const current = await goalsFor(date, db)
     if (current.some((g) => g.closedAt)) throw new Error('This day is closed.')
-    const repo = makeRepo(db.tasks)
-    for (let slot = 0; slot < MAX_GOALS; slot++) {
-      const title = titles[slot] ?? ''
-      const old = current.filter((g) => g.slot === slot)
-      for (const g of old.slice(title ? 1 : 0)) await repo.remove(g.id)
-      if (title && !old.length) await repo.create({ kind: 'daily-goal', title, date, slot, done: false })
-      else if (title && old[0].title !== title) await repo.update(old[0].id, { title })
-    }
+    await writeSlots(current, titles.map((title) => ({ title })), { kind: 'daily-goal', date }, db)
   })
+
+/** What one box holds: daily goals use only the title, weekly priorities may point at a goal too. */
+export interface Box {
+  title: string
+  goalId?: string
+}
+
+/** Box i is always slot i: a blank box removes that slot's task, a changed one is updated. Call inside a `tasks` transaction. */
+export async function writeSlots(current: Task[], boxes: Box[], fields: Pick<Task, 'kind' | 'date' | 'week'>, db = shared) {
+  const repo = makeRepo(db.tasks)
+  for (let slot = 0; slot < MAX_GOALS; slot++) {
+    const title = boxes[slot]?.title.trim() ?? ''
+    const goalId = boxes[slot]?.goalId || undefined
+    const old = current.filter((t) => t.slot === slot)
+    for (const t of old.slice(title ? 1 : 0)) await repo.remove(t.id)
+    if (title && !old.length) await repo.create({ ...fields, title, slot, done: false, ...(goalId && { goalId }) })
+    else if (title && (old[0].title !== title || old[0].goalId !== goalId)) await repo.update(old[0].id, { title, goalId })
+  }
+}
 
 /** Ticks or unticks a goal. A closed day is history and can't change. */
 export const toggleGoal = (id: string, db = shared) =>

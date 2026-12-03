@@ -3,11 +3,13 @@ import { useState, type FormEvent } from 'react'
 import { Card, Screen } from '../../components/Screen'
 import { primary, quiet } from '../../components/styles'
 import { toDateKey } from '../../data/dates'
+import { useAllGoals } from '../../data/repos/goals'
 import {
   addManualEntry, editEntry, elapsed, pauseTimer, removeEntry, resumeTimer, startTimer, stopTimer,
   useActiveTimer, useNow, useRecentActivities, useTodayEntries, useWeekTotals,
 } from '../../data/repos/time'
 import type { TimeEntry } from '../../data/types'
+import { GoalSelect } from '../goals/GoalSelect'
 
 const field = 'min-h-11 w-full rounded-card border border-line bg-surface-raised px-3 text-base placeholder:text-ink-muted'
 
@@ -27,9 +29,11 @@ const local = (t: number) => `${toDateKey(new Date(t))}T${new Date(t).toTimeStri
 export function Running({ timer }: { timer: TimeEntry }) {
   const paused = !!timer.pausedAt
   const now = useNow(!paused)
+  const goal = useAllGoals()?.find((g) => g.id === timer.goalId)
   return (
     <Card className="mb-6 text-center">
       <p className="text-ink-muted">{timer.activity}{paused && ' · paused'}</p>
+      {goal && <p className="text-sm text-ink-muted">Toward: {goal.title}</p>}
       <p className="my-2 text-2xl font-semibold tabular-nums" role="timer" aria-label="Elapsed" data-testid="elapsed">
         {clock(elapsed(timer, now))}
       </p>
@@ -47,6 +51,8 @@ export function Running({ timer }: { timer: TimeEntry }) {
 }
 
 function EntryForm({ entry, onDone }: { entry?: TimeEntry; onDone: () => void }) {
+  const goals = useAllGoals() ?? []
+  const [goalId, setGoalId] = useState(entry?.goalId)
   const [error, setError] = useState<string>()
   const submit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault()
@@ -56,7 +62,7 @@ function EntryForm({ entry, onDone }: { entry?: TimeEntry; onDone: () => void })
     const end = new Date(e).getTime()
     try {
       if (Number.isNaN(start) || Number.isNaN(end)) throw new Error('Set a start and end.')
-      await (entry ? editEntry(entry.id, a, start, end) : addManualEntry(a, start, end))
+      await (entry ? editEntry(entry.id, a, start, end, goalId) : addManualEntry(a, start, end, goalId))
       onDone()
     } catch (err) {
       setError((err as Error).message)
@@ -71,6 +77,7 @@ function EntryForm({ entry, onDone }: { entry?: TimeEntry; onDone: () => void })
       <label className="grid gap-1 text-sm text-ink-muted">End
         <input name="end" type="datetime-local" defaultValue={entry?.endedAt ? local(entry.endedAt) : ''} className={field} />
       </label>
+      <GoalSelect aria-label="Goal" goals={goals} value={goalId} onChange={(e) => setGoalId(e.target.value || undefined)} className={field} />
       {error && <p role="alert" className="text-sm">{error}</p>}
       <div className="flex gap-3">
         <button className={primary}>Save</button>
@@ -86,14 +93,17 @@ export function TimerScreen() {
   const entries = useTodayEntries()
   const week = useWeekTotals()
   const now = useNow(!!active && !active.pausedAt)
+  const goals = useAllGoals() ?? []
   const [name, setName] = useState('')
+  const [goalId, setGoalId] = useState<string>()
   const [form, setForm] = useState<'new' | string>()
   const [error, setError] = useState<string>()
 
   const start = async (activity: string) => {
     try {
-      await startTimer(activity)
+      await startTimer(activity, { goalId })
       setName('')
+      setGoalId(undefined) // a later tap on a recent activity shouldn't quietly inherit this goal
       setError(undefined)
     } catch (e) {
       setError((e as Error).message)
@@ -109,6 +119,7 @@ export function TimerScreen() {
         <input value={name} onChange={(e) => setName(e.target.value)} aria-label="Activity" placeholder="What are you working on?" className={field} />
         <button className={primary}>{active ? 'Switch' : 'Start'}</button>
       </form>
+      <GoalSelect aria-label="Goal" goals={goals} value={goalId} onChange={(e) => setGoalId(e.target.value || undefined)} className={`${field} mb-3 text-ink-muted`} />
       {error && <p role="alert" className="mb-3 text-sm">{error}</p>}
       <div className="mb-8 flex flex-wrap gap-2">
         {recent?.filter((a) => a !== active?.activity).map((a) => (

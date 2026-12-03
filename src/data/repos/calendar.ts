@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db as shared, type KaizenDB } from '../db'
 import { makeRepo } from '../repo'
 import type { CalendarEvent, DateKey } from '../types'
+import { goalTargets } from './goals'
 
 export const CATEGORIES: { id: CalendarEvent['category']; label: string }[] = [
   { id: 'personal', label: 'Personal' },
@@ -60,7 +61,12 @@ export async function daySummary(date: DateKey, db: KaizenDB = shared) {
   return { entries, habits, goals: goals.length, goalsDone: goals.filter((g) => g.done).length }
 }
 
+// Active goals' target dates show beside events (DECISIONS.md, Phase 4).
 export const useYear = (year: number) =>
-  useLiveQuery(async () => ({ events: await eventsInYear(year), journal: await journalDays(year) }), [year])
-export const useUpcoming = (today: DateKey) => useLiveQuery(() => upcomingEvents(today), [today])
+  useLiveQuery(
+    async () => ({ events: await eventsInYear(year), journal: await journalDays(year), goals: await goalTargets(`${year}-01-01`, `${year}-12-31`) }),
+    [year],
+  )
+export const useUpcoming = (today: DateKey) =>
+  useLiveQuery(async () => ({ events: await upcomingEvents(today), goals: await goalTargets(today, '9999-12-31') }), [today])
 export const useDaySummary = (date: DateKey) => useLiveQuery(() => daySummary(date), [date])

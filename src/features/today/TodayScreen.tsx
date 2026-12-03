@@ -4,10 +4,11 @@ import { Hero } from '../../components/Hero'
 import { Screen, Section } from '../../components/Screen'
 import { SyncStatus } from '../../components/SyncStatus'
 import { primary, quiet } from '../../components/styles'
-import { toDateKey } from '../../data/dates'
+import { fromDateKey, goalDay, isoWeek, toDateKey } from '../../data/dates'
 import { useTodayHabits } from '../../data/repos/habits'
 import { useEntries } from '../../data/repos/journal'
 import { useActiveTimer, useTodayTotal } from '../../data/repos/time'
+import { Priorities } from '../goals/Priorities'
 import { HabitRow } from '../habits/HabitsScreen'
 import { Running } from '../timer/TimerScreen'
 import { Goals } from './Goals'
@@ -60,6 +61,8 @@ function Today({ now }: { now: Date }) {
       <SyncStatus />
 
       <Goals now={now} />
+
+      <Priorities week={isoWeek(fromDateKey(goalDay(now)))} title="This week" />
 
       <Section
         title="Habits"

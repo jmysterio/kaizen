@@ -1,12 +1,14 @@
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { Fragment, useEffect, useState } from 'react'
+import { href } from '../../app/router'
 import { Card, Screen } from '../../components/Screen'
+import { YearSwitch } from '../../components/YearSwitch'
 import { primary, quiet } from '../../components/styles'
 import { fromDateKey, monthDays, toDateKey } from '../../data/dates'
 import {
   CATEGORIES, addEvent, eventsOn, removeEvent, updateEvent, useDaySummary, useUpcoming, useYear,
 } from '../../data/repos/calendar'
-import type { CalendarEvent, DateKey } from '../../data/types'
+import type { CalendarEvent, DateKey, Goal } from '../../data/types'
 
 const field =
   'min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none'
@@ -103,10 +105,11 @@ function EventForm({ event, date, done }: { event?: CalendarEvent; date: DateKey
   )
 }
 
-function Month({ year, month, events, journal, today, selected, select }: {
+function Month({ year, month, events, goals, journal, today, selected, select }: {
   year: number
   month: number
   events: CalendarEvent[]
+  goals: Goal[]
   journal: Set<DateKey>
   today: DateKey
   selected?: DateKey
@@ -124,8 +127,11 @@ function Month({ year, month, events, journal, today, selected, select }: {
         {blanks > 0 && <span style={{ gridColumn: `span ${blanks}` }} />}
         {days.map((d) => {
           const n = eventsOn(d, events).length
+          const due = goals.filter((g) => g.targetDate === d).length
           const wrote = journal.has(d)
-          const label = [dayName(d), d === today && 'today', n && count(n, 'event'), wrote && 'journal written'].filter(Boolean).join(', ')
+          const label = [dayName(d), d === today && 'today', n && count(n, 'event'), due && count(due, 'goal due', 'goals due'), wrote && 'journal written']
+            .filter(Boolean)
+            .join(', ')
           return (
             <button
               key={d}
@@ -136,7 +142,7 @@ function Month({ year, month, events, journal, today, selected, select }: {
             >
               <span>{Number(d.slice(8))}</span>
               <span aria-hidden className="flex h-1 items-center gap-0.5">
-                {n > 0 && <span className="h-1 w-3 rounded-full bg-current" />}
+                {n + due > 0 && <span className="h-1 w-3 rounded-full bg-current" />}
                 {wrote && <span className="size-1 rounded-full bg-current opacity-60" />}
               </span>
             </button>
@@ -147,10 +153,11 @@ function Month({ year, month, events, journal, today, selected, select }: {
   )
 }
 
-function DayDetail({ date, events, today, saved }: { date: DateKey; events: CalendarEvent[]; today: DateKey; saved: boolean }) {
+function DayDetail({ date, events, goals, today, saved }: { date: DateKey; events: CalendarEvent[]; goals: Goal[]; today: DateKey; saved: boolean }) {
   const summary = useDaySummary(date)
   const [editing, setEditing] = useState<string>() // an event id, or 'new'
   const list = eventsOn(date, events)
+  const due = goals.filter((g) => g.targetDate === date)
   const facts = summary
     ? [
         summary.entries > 0 && count(summary.entries, 'journal entry', 'journal entries'),
@@ -188,8 +195,20 @@ function DayDetail({ date, events, today, saved }: { date: DateKey; events: Cale
           ))}
         </ul>
       )}
+      {due.length > 0 && (
+        <ul className="mt-3 space-y-2">
+          {due.map((g) => (
+            <li key={g.id}>
+              <a href={href('goals')} className="block min-h-11 rounded-card border border-line p-3">
+                <span className="block text-xs text-ink-muted">Goal target</span>
+                <span className="block break-words">{g.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {facts && facts.length > 0 && <p className="mt-3 text-sm text-ink-muted">{facts.join(' · ')}</p>}
-      {facts && !facts.length && !list.length && date <= today && <p className="mt-3 text-sm text-ink-muted">Nothing logged.</p>}
+      {facts && !facts.length && !list.length && !due.length && date <= today && <p className="mt-3 text-sm text-ink-muted">Nothing logged.</p>}
     </section>
   )
 }
@@ -202,6 +221,14 @@ export function CalendarScreen() {
   const [saved, setSaved] = useState(false)
   const data = useYear(year)
   const upcoming = useUpcoming(today)
+  const coming =
+    upcoming &&
+    [
+      ...upcoming.events.map((e) => ({ id: e.id, date: e.startDate < today ? today : e.startDate, when: when(e), title: e.title, kind: kind(e) })),
+      ...upcoming.goals.map((g) => ({ id: g.id, date: g.targetDate!, when: short(g.targetDate!), title: g.title, kind: 'Goal target' })),
+    ]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 5)
 
   const select = (d: DateKey) => {
     setYear(Number(d.slice(0, 4)))
@@ -218,9 +245,9 @@ export function CalendarScreen() {
     data &&
     Array.from({ length: to - from }, (_, i) => from + i).map((m) => (
       <Fragment key={m}>
-        <Month year={year} month={m} events={data.events} journal={data.journal} today={today} selected={selected} select={select} />
+        <Month year={year} month={m} events={data.events} goals={data.goals} journal={data.journal} today={today} selected={selected} select={select} />
         {selected && Number(selected.slice(0, 4)) === year && fromDateKey(selected).getMonth() === m && (
-          <DayDetail key={selected} date={selected} events={data.events} today={today} saved={saved} />
+          <DayDetail key={selected} date={selected} events={data.events} goals={data.goals} today={today} saved={saved} />
         )}
       </Fragment>
     ))
@@ -257,39 +284,30 @@ export function CalendarScreen() {
 
       <section className="glass rounded-sheet p-4">
         <h2 className="mb-1 font-display text-xl">Coming up</h2>
-        {upcoming?.length ? (
+        {coming?.length ? (
           <ul className="divide-y divide-line">
-            {upcoming.map((e) => (
-              <li key={e.id}>
-                <button className="flex min-h-11 w-full items-baseline gap-3 py-2 text-left" onClick={() => select(e.startDate < today ? today : e.startDate)}>
-                  <span className="w-28 shrink-0 text-sm text-ink-muted">{when(e)}</span>
+            {coming.map((c) => (
+              <li key={c.id}>
+                <button className="flex min-h-11 w-full items-baseline gap-3 py-2 text-left" onClick={() => select(c.date)}>
+                  <span className="w-28 shrink-0 text-sm text-ink-muted">{c.when}</span>
                   <span className="min-w-0 flex-1 break-words">
-                    {e.title}
-                    <span className="block text-xs text-ink-muted">{kind(e)}</span>
+                    {c.title}
+                    <span className="block text-xs text-ink-muted">{c.kind}</span>
                   </span>
                 </button>
               </li>
             ))}
           </ul>
         ) : (
-          upcoming && <p className="text-sm text-ink-muted">Nothing planned yet. Add trips, milestones and deadlines to see them across your year.</p>
+          coming && <p className="text-sm text-ink-muted">Nothing planned yet. Add trips, milestones and deadlines to see them across your year.</p>
         )}
       </section>
 
-      <div className="glass mt-6 flex items-center justify-between rounded-card px-1">
-        <button aria-label="Previous year" className="grid size-11 place-items-center" onClick={() => changeYear(year - 1)}>
-          <ChevronLeft size={22} strokeWidth={1.75} aria-hidden />
-        </button>
-        <div className="py-1 text-center">
-          <h2 className="font-display text-2xl">{year}</h2>
-          <p className="text-xs text-ink-muted">
-            <span aria-hidden>▬</span> event · <span aria-hidden>•</span> journal entry
-          </p>
-        </div>
-        <button aria-label="Next year" className="grid size-11 place-items-center" onClick={() => changeYear(year + 1)}>
-          <ChevronRight size={22} strokeWidth={1.75} aria-hidden />
-        </button>
-      </div>
+      <YearSwitch year={year} change={changeYear} className="mt-6">
+        <p className="text-xs text-ink-muted">
+          <span aria-hidden>▬</span> event or goal · <span aria-hidden>•</span> journal entry
+        </p>
+      </YearSwitch>
 
       {data && (
         <div className="mt-4 grid gap-4 md:grid-cols-2">
