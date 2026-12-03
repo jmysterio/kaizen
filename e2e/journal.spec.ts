@@ -59,3 +59,16 @@ test('editing a form changes new entries but not old ones', async ({ page }) => 
   await expect(page.getByLabel('What is my top priority?')).toBeVisible()
   await expect(page.getByRole('button', { name: /Edit entry/ })).toContainText('What one result would make today a success?')
 })
+
+test('editing a question in the middle keeps the cursor where you type', async ({ page }) => {
+  await page.goto('./#/settings')
+  const form = page.locator('details', { hasText: 'Morning intentions' })
+  await form.locator('summary').click()
+  const question = form.getByRole('textbox', { name: 'Question 1' })
+  await question.click()
+  await question.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(5, 5))
+  await page.keyboard.type('very ')
+  await page.waitForTimeout(300) // the pause that let the saved copy come back and move the cursor
+  await page.keyboard.type('best ')
+  await expect(question).toHaveValue('What very best one result would make today a success?')
+})

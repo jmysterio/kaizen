@@ -6,6 +6,7 @@ import { href, useRoute } from './router'
 import { applyTheme, useTheme } from './theme'
 import { usePhoto } from '../data/repos/photos'
 import { Splash } from '../features/morning/Splash'
+import { FailureNotice, PageErrorBoundary } from '../components/Errors'
 
 export function Shell() {
   const routeId = useRoute()
@@ -57,7 +58,10 @@ export function Shell() {
       </nav>
 
       <div className="min-w-0 flex-1 pt-[env(safe-area-inset-top)]">
-        <Screen />
+        {/* A new page starts fresh, so leaving a crashed page clears it. */}
+        <PageErrorBoundary key={route.id}>
+          <Screen />
+        </PageErrorBoundary>
       </div>
 
       {/* iPhone tab bar — the one place glass is used */}
@@ -81,6 +85,7 @@ export function Shell() {
         </ul>
       </nav>
 
+      <FailureNotice />
       <Splash />
     </div>
   )

@@ -3,7 +3,7 @@ import { db as shared, type KaizenDB } from '../db'
 import { toDateKey } from '../dates'
 import { makeRepo } from '../repo'
 import type { Answer, JournalEntry, JournalForm, PromptKey } from '../types'
-import { getSetting, setSetting, useSetting } from './settings'
+import { setSetting, useSetting } from './settings'
 
 /** Suggested forms: plan in the morning, check during the day, reflect at night. Editable in Settings. */
 export const DEFAULT_FORMS: JournalForm[] = [
@@ -43,7 +43,6 @@ export const DEFAULT_FORMS: JournalForm[] = [
 ]
 
 const FORMS_KEY = 'journalForms'
-export const getForms = () => getSetting<JournalForm[]>(FORMS_KEY, DEFAULT_FORMS)
 export const saveForms = (forms: JournalForm[]) => setSetting(FORMS_KEY, forms)
 export const useForms = () => useSetting<JournalForm[]>(FORMS_KEY, DEFAULT_FORMS)
 
