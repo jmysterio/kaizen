@@ -1,6 +1,6 @@
 import { test as base } from '@playwright/test'
 
-export { expect, type Page } from '@playwright/test'
+export { devices, expect, type Page } from '@playwright/test'
 
 /** Taps past the opening affirmation whenever it covers the page. morning.spec.ts tests the splash itself. */
 export const test = base.extend({
