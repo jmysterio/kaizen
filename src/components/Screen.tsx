@@ -21,10 +21,6 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
   return <section className={`glass rounded-card p-4 ${className}`}>{children}</section>
 }
 
-export function Placeholder({ phase }: { phase: string }) {
-  return <p className="text-ink-muted">Arrives in {phase}.</p>
-}
-
 /** Titled glass block with an optional link on the right (Today's cards). */
 export function Section({ title, link, children }: { title: string; link?: [string, string]; children: ReactNode }) {
   return (
