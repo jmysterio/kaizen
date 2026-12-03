@@ -35,6 +35,7 @@ test('set a goal, aim the week and the timer at it, see its date on the Year pag
   const runs = week.getByRole('button', { name: /Three runs/ })
   await expect(runs).toContainText('Toward: Run a 10k')
   await runs.click()
+  await expect(runs).toHaveAttribute('aria-pressed', 'true') // let the write land before reloading
   await page.reload()
   await expect(runs).toHaveAttribute('aria-pressed', 'true')
   await expect(week.getByRole('button', { name: 'Call home' })).toHaveAttribute('aria-pressed', 'false')

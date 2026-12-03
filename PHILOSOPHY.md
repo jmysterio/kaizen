@@ -42,14 +42,14 @@ Steps 1–3 feed the mind, step 4 records the truth, and steps 5–6 turn that t
 | Question | Philosophy | Where in Kaizen | Status |
 |---|---|---|---|
 | 1. This year | Covey: begin with the end in mind | Annual goals · Year Calendar | ✅ Built |
-| 2. This week | Covey: first things first | Weekly priorities · Weekly Review | Priorities ✅ Built · review Phase 4b |
+| 2. This week | Covey: first things first | Weekly priorities · Weekly Review | ✅ Built |
 | 3. Today | Covey + Atomic Habits | Today screen · habits due · Morning intentions | ✅ Built |
 | 3. Today: goals set the night before | Covey: begin with the end in mind | Tomorrow's goals on Today | ✅ Built |
 | 3. Today: mindset | Marcus Aurelius | Affirmation splash · Affirmations page | ✅ Built |
 | 2–3. Habits worth building | Covey | 7 Habits page | ✅ Built |
 | 2–3. Remember to do it | Atomic Habits: make it obvious | Suggested calendar events | Phase 6 |
 | 4. Where time goes | Kaizen: see reality | Timer · daily and weekly totals · time toward a goal | ✅ Built |
-| 5. Progress and tomorrow | Atomic Habits + Kaizen | Evening reflection · streaks and consistency · Weekly Review | ✅ Partly built |
+| 5. Progress and tomorrow | Atomic Habits + Kaizen | Evening reflection · streaks and consistency · Weekly Review | ✅ Built |
 | 5. What to stop | Atomic Habits: the laws reversed | Ideas for breaking bad habits | Phase 6 |
 
 ## Principles for every build decision

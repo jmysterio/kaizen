@@ -15,7 +15,7 @@ const dow = (key: DateKey) => {
 /** Weeks run Monday to Sunday. */
 const weekStart = (key: DateKey) => addDays(key, -((dow(key) + 6) % 7))
 
-const scheduled = (h: Habit, key: DateKey) => h.frequency !== 'custom' || !!h.daysOfWeek?.includes(dow(key))
+export const scheduled = (h: Habit, key: DateKey) => h.frequency !== 'custom' || !!h.daysOfWeek?.includes(dow(key))
 
 /**
  * Current streak in days (daily/custom: consecutive scheduled days done; unscheduled days are skipped)

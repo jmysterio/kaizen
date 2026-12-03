@@ -2,6 +2,21 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-03 — Phase 4b: Weekly Review built
+- **Which week:** on Monday and Tuesday the review opens on last week, otherwise on this week (both by goal day, so
+  Monday 2 AM is still Sunday). Arrows step back through older weeks; there is no next week to review.
+- **How it went:** journal entries and days, daily goals done and missed, priorities done, each habit's done against
+  due so far (today counts once done, as in consistency), time per activity and per goal. Time counts by start time in
+  the calendar week, like the Timer's weekly totals. More than five activities fold into "Everything else".
+- **Looking back:** seven original questions after book-lessons A19, C1, A12/A17, C6, C13/C8, C9 and A11, never book
+  passages. Every keystroke is saved in `reviews` (`period: 'week'`, `periodKey` = ISO week). Answers are keyed by
+  the question's wording, so a later rewording never relabels old answers; old wording that has an answer still shows.
+- **Planning:** the review shows the week's priorities (tick them) and the following week's (set them), with the same
+  card as Today. On Monday that following week is "This week", so the plan is already on Today.
+- **Review packet:** the numbers, answered questions and both weeks' priorities as Markdown. Copy puts it on the
+  clipboard; Save as file uses the share sheet on iPhone and downloads elsewhere. Journal text is never included.
+- **Not included:** monthly or yearly reviews, charts, reminders to review, editing goal progress from the review.
+
 ## 2026-12-02 — Phase 4a: Goals built
 - **Annual goals** on a Goals page (under More): a title, "what does done look like", an optional role or area, an
   optional target date, progress 0–100 and a status (active, done, dropped). One year at a time with the same year

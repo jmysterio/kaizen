@@ -78,7 +78,7 @@ export function Priorities({ week, title }: { week: string; title: string }) {
   } else if (!priorities.length) {
     body = (
       <>
-        <p className="text-sm text-ink-muted">Choose up to three things that matter most this week, before the week fills up.</p>
+        <p className="text-sm text-ink-muted">Choose up to three things that matter most, before the week fills up.</p>
         <button className={`${quiet} mt-3`} onClick={() => setEditing(true)}>Set priorities</button>
       </>
     )

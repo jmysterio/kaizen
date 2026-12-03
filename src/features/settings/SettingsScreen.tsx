@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Card, Screen } from '../../components/Screen'
+import { shareFile } from '../../components/shareFile'
 import { primary, quiet } from '../../components/styles'
 import { countRecords, exportBackup, importBackup, markBackedUp, validateBackup, type Backup } from '../../data/backup'
 import { getDiagnostics } from '../../data/diagnostics'
@@ -16,23 +17,8 @@ type Diagnostics = Awaited<ReturnType<typeof getDiagnostics>>
 const fmtDate = (t?: number) => (t ? new Date(t).toLocaleString() : 'Never')
 const fmtMB = (b?: number) => (b === undefined ? '—' : `${(b / 1_048_576).toFixed(1)} MB`)
 
-async function saveFile(backup: Backup): Promise<boolean> {
-  const file = new File([JSON.stringify(backup)], `kaizen-backup-${toDateKey()}.json`, { type: 'application/json' })
-  // On iPhone the share sheet is how you get to "Save to Files"; desktop just downloads.
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] })
-      return true
-    } catch (e) {
-      if ((e as Error).name === 'AbortError') return false
-      throw e
-    }
-  }
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: file.name })
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-  return true
-}
+const saveFile = (backup: Backup) =>
+  shareFile(new File([JSON.stringify(backup)], `kaizen-backup-${toDateKey()}.json`, { type: 'application/json' }))
 
 export function SettingsScreen() {
   const theme = useSetting<ThemeChoice>('theme', 'auto')
