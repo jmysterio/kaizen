@@ -2,7 +2,7 @@ import { Plus } from 'lucide-react'
 import { Fragment, useEffect, useState } from 'react'
 import { href } from '../../app/router'
 import { Card, Screen } from '../../components/Screen'
-import { YearSwitch } from '../../components/YearSwitch'
+import { PeriodSwitch } from '../../components/PeriodSwitch'
 import { primary, quiet } from '../../components/styles'
 import { fromDateKey, monthDays, toDateKey } from '../../data/dates'
 import {
@@ -303,11 +303,11 @@ export function CalendarScreen() {
         )}
       </section>
 
-      <YearSwitch year={year} change={changeYear} className="mt-6">
+      <PeriodSwitch label={String(year)} unit="year" step={(n) => changeYear(year + n)} className="mt-6">
         <p className="text-xs text-ink-muted">
           <span aria-hidden>▬</span> event or goal · <span aria-hidden>•</span> journal entry
         </p>
-      </YearSwitch>
+      </PeriodSwitch>
 
       {data && (
         <div className="mt-4 grid gap-4 md:grid-cols-2">

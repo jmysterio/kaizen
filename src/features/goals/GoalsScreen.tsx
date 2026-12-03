@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Card, Screen } from '../../components/Screen'
-import { YearSwitch } from '../../components/YearSwitch'
+import { PeriodSwitch } from '../../components/PeriodSwitch'
 import { primary, quiet } from '../../components/styles'
 import { fromDateKey } from '../../data/dates'
 import { STATUSES, addGoal, removeGoal, updateGoal, useGoalsInYear } from '../../data/repos/goals'
@@ -162,7 +162,7 @@ export function GoalsScreen() {
         </Card>
       )}
 
-      <YearSwitch year={year} change={(y) => (setYear(y), setEditing(undefined), setSaved(undefined))} className="mb-4" />
+      <PeriodSwitch label={String(year)} unit="year" step={(n) => (setYear(year + n), setEditing(undefined), setSaved(undefined))} className="mb-4" />
 
       {goals && (
         <section className="glass rounded-sheet p-4">
