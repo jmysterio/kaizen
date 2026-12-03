@@ -17,7 +17,7 @@ export function PeriodSwitch({ label, unit, step, atEnd = false, className = '',
         <ChevronLeft size={22} strokeWidth={1.75} aria-hidden />
       </button>
       <div className="py-1 text-center">
-        <h2 className="text-balance font-display text-2xl">{label}</h2>
+        <h2 className={`text-balance font-display ${unit === 'week' ? 'text-xl' : 'text-2xl'}`}>{label}</h2>
         {children}
       </div>
       <button aria-label={`Next ${unit}`} className="grid size-11 shrink-0 place-items-center disabled:opacity-30" disabled={atEnd} onClick={() => step(1)}>

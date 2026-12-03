@@ -39,21 +39,24 @@ function Summary({ lines }: { lines: Line[] }) {
 /** Every keystroke is saved, so closing the app mid-answer loses nothing. */
 function Answers({ week, saved }: { week: string; saved: Record<string, string> }) {
   const [answers, setAnswers] = useState(saved)
-  const [status, setStatus] = useState('')
+  // Shown under the box being typed in, so the confirmation is where the eyes are.
+  const [status, setStatus] = useState<{ question: string; text: string }>()
   const change = (question: string, answer: string) => {
     setAnswers((a) => ({ ...a, [question]: answer }))
-    saveAnswer(week, question, answer).then(() => setStatus('Saved.'), (e: Error) => setStatus(e.message))
+    saveAnswer(week, question, answer).then(() => setStatus({ question, text: 'Saved.' }), (e: Error) => setStatus({ question, text: e.message }))
   }
   return (
     <div className="space-y-4">
       <p className="text-sm text-ink-muted">Answers save as you type. Skip any that don’t fit this week.</p>
       {questionsFor(saved).map((q) => (
-        <label key={q} className="block">
-          <span className="mb-1 block text-sm">{q}</span>
-          <textarea className={field} rows={3} autoCapitalize="sentences" value={answers[q] ?? ''} onChange={(e) => change(q, e.target.value)} />
-        </label>
+        <div key={q}>
+          <label className="block">
+            <span className="mb-1 block text-sm">{q}</span>
+            <textarea className={field} rows={3} autoCapitalize="sentences" value={answers[q] ?? ''} onChange={(e) => change(q, e.target.value)} />
+          </label>
+          {status?.question === q && <p role="status" className="mt-1 text-sm text-ink-muted">{status.text}</p>}
+        </div>
       ))}
-      <p role="status" className="text-sm text-ink-muted">{status}</p>
     </div>
   )
 }
