@@ -9,7 +9,7 @@
       try {
         var c = localStorage.getItem('kaizen.theme'), h = new Date().getHours()
         document.documentElement.dataset.theme =
-          c === 'morning' || c === 'day' || c === 'evening' ? c : h < 11 ? 'morning' : h < 17 ? 'day' : 'evening'
+          c === 'morning' || c === 'day' || c === 'evening' ? c : h < 11 ? 'morning' : h < 16 ? 'day' : 'evening'
       } catch (e) {}
     </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />

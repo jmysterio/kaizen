@@ -4,7 +4,7 @@ import { resolveTheme, themeForHour } from './theme'
 
 describe('theme', () => {
   it('picks by time of day', () => {
-    expect([0, 10, 11, 16, 17, 23].map(themeForHour)).toEqual(['morning', 'morning', 'day', 'day', 'evening', 'evening'])
+    expect([0, 10, 11, 15, 16, 23].map(themeForHour)).toEqual(['morning', 'morning', 'day', 'day', 'evening', 'evening'])
   })
 
   it('a manual choice wins; unknown or old values fall back to Automatic', () => {

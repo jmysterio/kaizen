@@ -67,8 +67,8 @@ test('an unanswered day stays answerable, and an evening reflection links to pla
   await old.getByRole('button', { name: 'Close the day' }).click()
   await expect(old).toHaveCount(0)
 
-  // After midnight, the evening reflection still offers tonight's plan for the day that just started.
-  await page.clock.setSystemTime(at(11, 0))
+  // From 4 PM, an evening reflection offers tomorrow's plan.
+  await page.clock.setSystemTime(at(10, 16))
   await page.goto('./#/journal')
   await page.getByRole('radio', { name: 'Evening reflection' }).click()
   await page.getByLabel('What am I grateful for?').fill('Quiet coffee')

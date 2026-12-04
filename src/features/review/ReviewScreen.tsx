@@ -3,7 +3,7 @@ import { PeriodSwitch } from '../../components/PeriodSwitch'
 import { Screen, Section } from '../../components/Screen'
 import { shareFile } from '../../components/shareFile'
 import { primary, quiet } from '../../components/styles'
-import { addWeeks, fromDateKey, goalDay, isoWeek, reviewWeek } from '../../data/dates'
+import { addWeeks, isoWeek, reviewWeek } from '../../data/dates'
 import { saveAnswer, useReview, useWeekStats, type WeekStats } from '../../data/repos/review'
 import { Priorities } from '../goals/Priorities'
 import { packet, questionsFor, summary, weekLabel, type Line } from './packet'
@@ -102,7 +102,7 @@ function Week({ week, name }: { week: string; name: (week: string) => string }) 
 export function ReviewScreen() {
   const [now] = useState(() => new Date())
   const [week, setWeek] = useState(() => reviewWeek(now))
-  const current = isoWeek(fromDateKey(goalDay(now)))
+  const current = isoWeek(now)
   const name = (w: string) =>
     ({ [addWeeks(current, -1)]: 'Last week', [current]: 'This week', [addWeeks(current, 1)]: 'Next week' })[w] ?? `Week ${Number(w.slice(-2))}`
 

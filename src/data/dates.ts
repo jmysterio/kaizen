@@ -16,19 +16,13 @@ export const monthDays = (year: number, month: number) => ({
   days: Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => toDateKey(new Date(year, month, i + 1))),
 })
 
-/** A goal day runs from 4 AM to 4 AM, so at 00:30 the evening (and its goals) still belongs to yesterday. */
-const DAY_STARTS = 4
+// Every page changes day at midnight: something done at 00:30 belongs to the new day.
 
-/** The day whose goals are current: today, or yesterday before 4 AM. */
-export const goalDay = (now: Date) =>
-  toDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - DAY_STARTS))
+/** The day evening planning is for: tomorrow. */
+export const planDate = (now: Date) => toDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1))
 
-/** The day evening planning is for: tomorrow, or between midnight and 4 AM the day that just started. */
-export const planDate = (now: Date) =>
-  toDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + (now.getHours() < DAY_STARTS ? 0 : 1)))
-
-/** 5 PM to 4 AM: plan tomorrow and close today. */
-export const isEvening = (now: Date) => now.getHours() >= 17 || now.getHours() < DAY_STARTS
+/** From 4 PM to midnight: plan tomorrow and close today. Matches the Evening theme. */
+export const isEvening = (now: Date) => now.getHours() >= 16
 
 /** ISO week key, e.g. `2027-W03`. Weeks start on Monday; week 1 holds the year's first Thursday. */
 export const isoWeek = (d: Date) => {
@@ -52,7 +46,6 @@ export const addWeeks = (week: string, n: number) => {
 
 /** The week to review: last week on Monday and Tuesday, when this one has barely begun; otherwise this week. */
 export const reviewWeek = (now: Date) => {
-  const day = fromDateKey(goalDay(now))
-  const week = isoWeek(day)
-  return day.getDay() === 1 || day.getDay() === 2 ? addWeeks(week, -1) : week
+  const week = isoWeek(now)
+  return now.getDay() === 1 || now.getDay() === 2 ? addWeeks(week, -1) : week
 }
