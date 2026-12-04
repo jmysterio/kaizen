@@ -61,13 +61,13 @@ full goal cascade, Google Calendar, charts, push reminders, local speech-to-text
   book passages) in `src/features/review/packet.ts`; week numbers from `weekStats` in `src/data/repos/review.ts`;
   answers saved per keystroke, keyed by question wording; exports a Markdown "review packet" without journal text.
 - TOMORROW'S GOALS (Phase 2a, built): up to three goals entered on Today the evening before, shown first the next day,
-  closed that evening. `tasks` rows with `kind: 'daily-goal'`; a goal day runs 4 AM to 4 AM (`goalDay` in dates.ts).
+  closed that evening. `tasks` rows with `kind: 'daily-goal'`; every page changes day at midnight; evening (planning) starts at 4 PM (`isEvening` in dates.ts).
 - MORNING PAGES (Phase 2b, built): splash with one affirmation when the app opens, dismissed by a tap; Affirmations
   page (all 10); 7 Habits page (original summary of each habit, with "add a habit"). Static content in
   `src/features/morning/content.ts`, no new table. Playwright specs import `./fixtures`, which taps past the splash.
 - HABIT HELPERS (Phase 6, after Goals): suggest calendar events from goals, tasks, habits and daily input; suggest ways
-  to stop bad habits mentioned in daily input. The owner approves each one. Read the open decisions in DECISIONS.md
-  before designing.
+  to stop bad habits mentioned in daily input. The owner approves each one. Decided 2026-12-04 (DECISIONS.md): guided
+  on-device prompts, `.ics` reminders; parked for now.
 - BOOK NOTES: `../../Input Data/book-lessons.md` (local, not in this repo) has the 7 Habits (C1–C14), Atomic Habits
   (A1–A19) and the affirmations (M1–M10). Read only the lessons you need; never copy the book text files here.
 
