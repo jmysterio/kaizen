@@ -2,6 +2,19 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-04 — One clock for every page; Phase 6 decided and parked
+- **The day changes at midnight on every page** (owner). Tomorrow's goals and weekly priorities used to wait until
+  4 AM; now something done at 00:30 belongs to the new day, as habits and the journal already did. Goals left open
+  from yesterday still show as an unanswered day to close.
+- **Three parts of the day, used everywhere:** morning before 11 AM, daytime 11 AM to 4 PM, evening from 4 PM. The
+  Automatic theme, the suggested journal form and evening planning all follow it (evening was 5 PM before).
+- **Phase 6 decisions:** daily input is read by (a) guided on-device prompts, with (b) the review packet for deeper
+  ideas. (c), an AI service called by the app, is out: journal text would leave the device and a static app can't
+  hide a key. A local model on the owner's laptop (over the existing Tailscale link) is a possible later option.
+  Reminders will be (a) `.ics` files, after an iPhone test that the file opens from the installed app with its alert.
+  Google Calendar is wanted later, not now.
+- **Phase 6 is parked.** No new features for now; next is a visual refresh of the app and the README.
+
 ## 2026-12-03 — Phase 5: Hardening
 - **Audit** (`/ponytail-audit`, whole repo and receiver): two bugs, three gaps, one unused function. Fixed:
   - A crash on one page blanked the whole app, Settings included. Pages now have an error boundary with a link to
@@ -136,7 +149,7 @@ Assumed (change if wrong):
   affirmation, respects reduced motion, never covers a restore or an error.
 - Nothing is added to a calendar or sent anywhere without approval.
 
-Open (decide before Phase 6):
+Decided 2026-12-04 (see that entry): 1(a) with 1(b), and 2(a). Originally open:
 1. **What reads the daily input?** (a) Guided on-device prompts where I name or tag the habit: private, no AI.
    (b) A packet I export, paste into Claude and bring ideas back from: already the Weekly Review pattern.
    (c) An AI service called by the app: automatic, but journal text leaves the device and a static app can't hide an

@@ -11,7 +11,7 @@ export const THEMES: { id: ThemeChoice; label: string }[] = [
 ]
 
 // Keep these boundaries in sync with the inline script in index.html (it runs before React to avoid a flash).
-export const themeForHour = (hour: number): Theme => (hour < 11 ? 'morning' : hour < 17 ? 'day' : 'evening')
+export const themeForHour = (hour: number): Theme => (hour < 11 ? 'morning' : hour < 16 ? 'day' : 'evening')
 
 /** Older saved values (system/light/dark) fall back to Automatic. */
 export const resolveTheme = (choice: unknown, hour = new Date().getHours()): Theme =>

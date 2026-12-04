@@ -46,9 +46,9 @@ const FORMS_KEY = 'journalForms'
 export const saveForms = (forms: JournalForm[]) => setSetting(FORMS_KEY, forms)
 export const useForms = () => useSetting<JournalForm[]>(FORMS_KEY, DEFAULT_FORMS)
 
-/** Morning before 11, evening from 17, progress in between — if that form still exists. */
+/** Morning before 11 AM, evening from 4 PM, progress in between — if that form still exists. */
 export const suggestedFormId = (forms: JournalForm[], hour = new Date().getHours()) => {
-  const id = hour < 11 ? 'morning' : hour >= 17 ? 'evening' : 'progress'
+  const id = hour < 11 ? 'morning' : hour >= 16 ? 'evening' : 'progress'
   return forms.some((f) => f.id === id && f.questions.length) ? id : null
 }
 

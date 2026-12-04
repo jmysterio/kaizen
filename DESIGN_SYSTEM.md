@@ -653,7 +653,7 @@ Deviations from §4.1, made for WCAG AA: `ink-muted` `#777873` → `#636460` (5.
 
 ### Themes
 `<html data-theme="morning|day|evening">`. Settings → Appearance: Automatic / Morning / Daytime / Evening.
-Automatic = Morning before 11:00, Daytime until 17:00, Evening after (`themeForHour` in `src/app/theme.ts`, mirrored
+Automatic = Morning before 11:00, Daytime until 16:00, Evening after (`themeForHour` in `src/app/theme.ts`, mirrored
 in the pre-paint script in `index.html` so there is no flash). Re-checked only on launch and on returning to the app.
 
 ### Type

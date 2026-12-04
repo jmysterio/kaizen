@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
 import { exportBackup, importBackup, validateBackup } from '../backup'
-import { goalDay, isEvening, planDate } from '../dates'
+import { isEvening, planDate } from '../dates'
 import { KaizenDB } from '../db'
 import { closeDay, goalsFor, lastOpenDay, saveGoals, toggleGoal } from './dailyGoals'
 import type { Task } from '../types'
@@ -13,16 +13,13 @@ const titles = async (date: string, db: KaizenDB) => (await goalsFor(date, db)).
 
 describe('the goal clock', () => {
   it.each([
-    // now, current goal day, day being planned, evening?
-    [at(7, 16, 59), '2030-01-07', '2030-01-08', false],
-    [at(7, 17, 0), '2030-01-07', '2030-01-08', true],
-    [at(7, 23, 59), '2030-01-07', '2030-01-08', true],
-    [at(8, 0, 30), '2030-01-07', '2030-01-08', true], // after midnight: still closing the 7th, planning the day that just started
-    [at(8, 3, 59), '2030-01-07', '2030-01-08', true],
-    [at(8, 4, 0), '2030-01-08', '2030-01-09', false],
-    [at(1, 0, 30), '2029-12-31', '2030-01-01', true], // across a year
-  ])('%s', (now, day, plan, evening) => {
-    expect(goalDay(now)).toBe(day)
+    // now, day being planned, evening?
+    [at(7, 15, 59), '2030-01-08', false],
+    [at(7, 16, 0), '2030-01-08', true],
+    [at(7, 23, 59), '2030-01-08', true],
+    [at(8, 0, 30), '2030-01-09', false], // after midnight it's a new day
+    [at(31, 20), '2030-02-01', true], // across a month
+  ])('%s', (now, plan, evening) => {
     expect(planDate(now)).toBe(plan)
     expect(isEvening(now)).toBe(evening)
   })

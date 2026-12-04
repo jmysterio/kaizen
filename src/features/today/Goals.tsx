@@ -2,7 +2,7 @@ import { Check, Minus } from 'lucide-react'
 import { useState } from 'react'
 import { Section } from '../../components/Screen'
 import { primary, quiet } from '../../components/styles'
-import { fromDateKey, goalDay, isEvening, planDate, toDateKey } from '../../data/dates'
+import { fromDateKey, isEvening, planDate, toDateKey } from '../../data/dates'
 import { MAX_GOALS, closeDay, saveGoals, toggleGoal, useGoals, useLastOpenDay } from '../../data/repos/dailyGoals'
 import type { DateKey, Task } from '../../data/types'
 
@@ -170,14 +170,14 @@ function DayGoals({ date, title, closable, plan }: { date: DateKey; title: strin
 
 /** Today's goal cards, first on Today: an unanswered earlier day, the current day, then (evenings) tomorrow's plan. */
 export function Goals({ now }: { now: Date }) {
-  const day = goalDay(now)
+  const day = toDateKey(now)
   const evening = isEvening(now)
   const earlier = useLastOpenDay(day)
   const plan = planDate(now)
   return (
     <>
       {earlier && <DayGoals key={earlier} date={earlier} title={`Goals for ${dayName(earlier)}`} closable />}
-      <DayGoals key={day} date={day} title={day === toDateKey(now) ? 'Today’s goals' : `Goals for ${dayName(day)}`} closable={evening} />
+      <DayGoals key={day} date={day} title="Today’s goals" closable={evening} />
       {evening && <DayGoals key={plan} date={plan} title={`Plan for ${dayName(plan)}`} plan />}
     </>
   )

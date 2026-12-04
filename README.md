@@ -19,7 +19,9 @@ Everything is stored on your device. The only thing sent anywhere is a copy to y
 - ✅ **Phase 5 — Hardening:** full audit, a crash or failed save now says so, the journal forms editor keeps the
   cursor, and a backup is tested restoring into a fresh install.
 - The trial ended early (2026-12-02). Next:
-  - **Phase 6 — Habit helpers:** suggested calendar events and ideas for stopping bad habits.
+  - **Visual refresh** of the app and this README.
+  - Later: **Phase 6 — Habit helpers** (decided, parked): guided prompts for habits to build or stop, and reminders
+    as calendar files.
 
 Philosophy: PHILOSOPHY.md · Plan: ARCHITECTURE.md · DESIGN_SYSTEM.md · DECISIONS.md · instructions for Claude: CLAUDE.md
 
