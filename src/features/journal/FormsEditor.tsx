@@ -1,12 +1,11 @@
 import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react'
 import { useState } from 'react'
 import { Card } from '../../components/Screen'
-import { quiet } from '../../components/styles'
+import { field, quiet } from '../../components/styles'
 import { newId } from '../../data/id'
 import { DEFAULT_FORMS, saveForms, useForms } from '../../data/repos/journal'
 import type { JournalForm } from '../../data/types'
 
-const field = 'min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base focus:border-ink-muted focus:outline-none'
 const icon = 'grid size-11 shrink-0 place-items-center rounded-card text-ink-muted disabled:opacity-30'
 
 const move = <T,>(list: T[], i: number, by: number) => {
