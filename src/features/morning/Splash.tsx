@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { currentRoute } from '../../app/router'
+import { useTheme } from '../../app/theme'
+import { defaultPhoto } from '../../data/repos/photos'
 import { AFFIRMATIONS, nextAffirmation, readMs } from './content'
 
 /** Coming back after this long counts as opening the app again. */
@@ -11,6 +13,8 @@ const onSettings = () => currentRoute() === 'settings'
 export function Splash() {
   const [shown, setShown] = useState<number | null>(() => (onSettings() ? null : nextAffirmation()))
   const [leaving, setLeaving] = useState(false)
+  // Always one of the bundled watercolors (today's for this theme), even when the owner set their own background.
+  const photo = defaultPhoto(useTheme())
 
   useEffect(() => {
     let hiddenAt = 0
@@ -39,11 +43,13 @@ export function Splash() {
     <button
       autoFocus
       onClick={() => setShown(null)}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-canvas/75 px-8 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-center backdrop-blur-md transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none ${leaving ? 'pointer-events-none opacity-0' : ''}`}
+      className={`fixed inset-0 z-50 isolate flex flex-col items-center justify-center bg-canvas px-6 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-center transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none ${leaving ? 'pointer-events-none opacity-0' : ''}`}
     >
-      <span className="text-xs tracking-wide text-ink-muted">Inspired by Marcus Aurelius</span>
-      <span className="mt-4 block max-w-md font-display text-2xl leading-snug text-ink md:text-3xl">{AFFIRMATIONS[shown]}</span>
-      <span className="mt-10 text-sm text-ink-muted">Tap to continue</span>
+      <img src={photo} alt="" className="absolute inset-0 -z-10 size-full object-cover" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
+      <span className="glass block max-w-md rounded-sheet px-6 py-8">
+        <span className="block font-display text-2xl leading-snug text-ink md:text-3xl">{AFFIRMATIONS[shown]}</span>
+        <span className="mt-6 block text-sm text-ink-muted">Tap to continue</span>
+      </span>
     </button>
   )
 }

@@ -11,7 +11,9 @@ const setVisible = (page: Page, visible: boolean) =>
 
 test('an affirmation greets each opening, a tap skips it, and it never repeats', async ({ page }) => {
   await page.goto('./#/today')
-  await expect(splash(page)).toContainText('Inspired by Marcus Aurelius')
+  await expect(splash(page)).toBeVisible()
+  await expect(splash(page)).not.toContainText('Marcus Aurelius')
+  await expect(splash(page).locator('img')).toHaveAttribute('src', /\/photos\/(morning|day|evening)-[a-z-]+\.webp$/)
   const first = await shownIndex(page)
   await splash(page).click()
   await expect(splash(page)).toHaveCount(0)
