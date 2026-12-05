@@ -1,14 +1,11 @@
 import { useState } from 'react'
 import { Section } from '../../components/Screen'
-import { primary, quiet } from '../../components/styles'
+import { field, primary, quiet } from '../../components/styles'
 import { MAX_GOALS, type Box } from '../../data/repos/dailyGoals'
 import { savePriorities, useAllGoals, usePriorities } from '../../data/repos/goals'
 import type { Goal, Task } from '../../data/types'
 import { OpenGoal } from '../today/Goals'
 import { GoalSelect } from './GoalSelect'
-
-const field =
-  'min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none'
 
 function PrioritiesForm({ week, priorities, goals, done }: { week: string; priorities: Task[]; goals: Goal[]; done: (saved: boolean) => void }) {
   const [boxes, setBoxes] = useState<Box[]>(() =>

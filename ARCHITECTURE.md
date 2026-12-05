@@ -33,7 +33,7 @@ Shell: `src/app/Shell.tsx` (iPhone tab bar / desktop sidebar), `src/app/routes.t
   current schema, asserting nothing is lost.
 - **Backup:** `exportBackup()` → `{ app, schemaVersion, exportedAt, tables }`. `validateBackup()` is the trust
   boundary for user files. `importBackup(b, 'replace' | 'merge')` runs in one transaction across all tables
-  (failure = no change). Merge keeps whichever copy has the newer `updatedAt`.
+  (failure = no change). Merge keeps whichever copy has the newer `updatedAt`; settings and meta keep this device's own and add only missing keys.
 - **Persistence:** `navigator.storage.persist()` is requested on launch. Status shows in Settings → Diagnostics,
   with storage use, record counts, last backup, build time and the last 20 errors.
 - **When something fails:** each page sits in an error boundary (`src/components/Errors.tsx`), so a crash shows a

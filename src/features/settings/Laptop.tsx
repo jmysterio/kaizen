@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { SyncStatus } from '../../components/SyncStatus'
 import { Card } from '../../components/Screen'
-import { primary, quiet } from '../../components/styles'
+import { field, primary, quiet } from '../../components/styles'
 import { checkLaptop, laptopAddress, savedAddress, saveAddress, type LaptopCheck } from '../../data/laptop'
 import { syncNow, useLaptopSync } from '../../data/laptopSync'
 
@@ -56,7 +56,7 @@ export function Laptop() {
         <label className="block">
           <span className="mb-1.5 block text-sm text-ink-muted">Laptop address</span>
           <input
-            className="min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none"
+            className={field}
             inputMode="url"
             autoCapitalize="none"
             autoCorrect="off"

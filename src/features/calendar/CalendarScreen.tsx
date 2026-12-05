@@ -3,15 +3,13 @@ import { Fragment, useEffect, useState } from 'react'
 import { href } from '../../app/router'
 import { Card, Screen } from '../../components/Screen'
 import { PeriodSwitch } from '../../components/PeriodSwitch'
-import { primary, quiet } from '../../components/styles'
+import { field, primary, quiet } from '../../components/styles'
 import { fromDateKey, monthDays, toDateKey } from '../../data/dates'
 import {
   CATEGORIES, addEvent, eventsOn, removeEvent, updateEvent, useDaySummary, useUpcoming, useYear,
 } from '../../data/repos/calendar'
 import type { CalendarEvent, DateKey, Goal } from '../../data/types'
 
-const field =
-  'min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none'
 // Solid, not glass: the design keeps photos out from behind the calendar grid.
 const solid = 'rounded-sheet bg-surface-raised'
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']

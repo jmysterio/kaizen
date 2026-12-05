@@ -2,14 +2,12 @@ import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Card, Screen } from '../../components/Screen'
 import { PeriodSwitch } from '../../components/PeriodSwitch'
-import { primary, quiet } from '../../components/styles'
+import { field, primary, quiet } from '../../components/styles'
 import { fromDateKey, isoWeek } from '../../data/dates'
 import { STATUSES, addGoal, removeGoal, updateGoal, useGoalsInYear } from '../../data/repos/goals'
 import type { Goal } from '../../data/types'
 import { Priorities } from './Priorities'
 
-const field =
-  'min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none'
 const label = 'mb-1 block text-sm text-ink-muted'
 const short = (d: string) => fromDateKey(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 

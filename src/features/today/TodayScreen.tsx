@@ -12,13 +12,12 @@ import { Goals } from './Goals'
 export function TodayScreen() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
-    // Read the clock again when the app comes back, so last night's screen doesn't show a new morning yesterday.
+    // Read the clock again when the app comes back, so the evening cards appear (the Shell reopens the page on a new day).
     const back = () => document.visibilityState === 'visible' && setNow(new Date())
     document.addEventListener('visibilitychange', back)
     return () => document.removeEventListener('visibilitychange', back)
   }, [])
-  // A new date remounts everything, so habits and journal counts read the new day too.
-  return <Today key={toDateKey(now)} now={now} />
+  return <Today now={now} />
 }
 
 /** Only what today needs: the journal button, today's goals (or tomorrow's plan in the evening), and habits. */

@@ -1,13 +1,10 @@
 import { Check, Minus } from 'lucide-react'
 import { useState } from 'react'
 import { Section } from '../../components/Screen'
-import { primary, quiet } from '../../components/styles'
+import { field, primary, quiet } from '../../components/styles'
 import { fromDateKey, isEvening, planDate, toDateKey } from '../../data/dates'
 import { MAX_GOALS, closeDay, saveGoals, toggleGoal, useGoals, useLastOpenDay } from '../../data/repos/dailyGoals'
 import type { DateKey, Task } from '../../data/types'
-
-const field =
-  'min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none'
 
 const dayName = (date: DateKey) => fromDateKey(date).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })
 

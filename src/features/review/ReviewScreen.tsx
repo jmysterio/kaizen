@@ -2,14 +2,11 @@ import { useState } from 'react'
 import { PeriodSwitch } from '../../components/PeriodSwitch'
 import { Screen, Section } from '../../components/Screen'
 import { shareFile } from '../../components/shareFile'
-import { primary, quiet } from '../../components/styles'
+import { field, primary, quiet } from '../../components/styles'
 import { addWeeks, isoWeek, reviewWeek } from '../../data/dates'
 import { saveAnswer, useReview, useWeekStats, type WeekStats } from '../../data/repos/review'
 import { Priorities } from '../goals/Priorities'
 import { packet, questionsFor, summary, weekLabel, type Line } from './packet'
-
-const field =
-  'min-h-11 w-full rounded-card border border-line bg-canvas px-3 py-2 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none'
 
 function Summary({ lines }: { lines: Line[] }) {
   return (
@@ -52,7 +49,7 @@ function Answers({ week, saved }: { week: string; saved: Record<string, string> 
         <div key={q}>
           <label className="block">
             <span className="mb-1 block text-sm">{q}</span>
-            <textarea className={field} rows={3} autoCapitalize="sentences" value={answers[q] ?? ''} onChange={(e) => change(q, e.target.value)} />
+            <textarea className={`${field} py-2`} rows={3} autoCapitalize="sentences" value={answers[q] ?? ''} onChange={(e) => change(q, e.target.value)} />
           </label>
           {status?.question === q && <p role="status" className="mt-1 text-sm text-ink-muted">{status.text}</p>}
         </div>

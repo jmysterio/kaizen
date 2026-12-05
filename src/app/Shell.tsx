@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { toDateKey } from '../data/dates'
 import { getSetting } from '../data/repos/settings'
 import { ROUTES } from './routes'
 import { href, useRoute } from './router'
@@ -23,6 +24,14 @@ export function Shell() {
     document.addEventListener('visibilitychange', onReturn)
     return () => document.removeEventListener('visibilitychange', onReturn)
   }, [themeChoice])
+
+  // Pages read "today" when they open, so coming back on a new day opens the page afresh.
+  const [day, setDay] = useState(() => toDateKey())
+  useEffect(() => {
+    const onReturn = () => document.visibilityState === 'visible' && setDay(toDateKey())
+    document.addEventListener('visibilitychange', onReturn)
+    return () => document.removeEventListener('visibilitychange', onReturn)
+  }, [])
 
   useEffect(() => {
     scrollTo(0, 0) // returns a Promise in newer browsers; must not become the effect cleanup
@@ -58,8 +67,8 @@ export function Shell() {
       </nav>
 
       <div className="min-w-0 flex-1 pt-[env(safe-area-inset-top)]">
-        {/* A new page starts fresh, so leaving a crashed page clears it. */}
-        <PageErrorBoundary key={route.id}>
+        {/* A new page (or day) starts fresh, so leaving a crashed page clears it. */}
+        <PageErrorBoundary key={`${route.id}:${day}`}>
           <Screen />
         </PageErrorBoundary>
       </div>

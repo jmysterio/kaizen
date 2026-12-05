@@ -42,7 +42,8 @@ export const countRecords = (b: Backup) =>
   Object.fromEntries(Object.entries(b.tables).map(([t, rows]) => [t, rows.length]))
 
 /**
- * replace: wipe and load the backup. merge: add missing records, keep whichever copy is newer.
+ * replace: wipe and load the backup. merge: add missing records, keep whichever copy is newer;
+ * settings have no dates, so this device's own are kept and only missing ones are added.
  * One transaction across all tables, so a failure leaves the database untouched.
  */
 // shortcut: older-version backups are loaded as-is; add per-version transforms once a schema change reshapes data.
@@ -60,7 +61,7 @@ export async function importBackup(backup: Backup, mode: 'replace' | 'merge', db
       const existing = await table.bulkGet(rows.map((r) => r[k] as string))
       const newer = rows.filter((r, i) => {
         const cur = existing[i] as Record<string, unknown> | undefined
-        return !cur || KEY_TABLES.has(t) || (r.updatedAt as number) > (cur.updatedAt as number)
+        return !cur || (!KEY_TABLES.has(t) && (r.updatedAt as number) > (cur.updatedAt as number))
       })
       await table.bulkPut(newer)
     }

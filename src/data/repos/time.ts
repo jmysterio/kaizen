@@ -102,13 +102,6 @@ const since = (db: KaizenDB, from: number) =>
 export const useTodayEntries = (db: KaizenDB = sharedDb) =>
   useLiveQuery(async () => (await since(db, startOfDay(new Date()))).sort((a, b) => b.startedAt - a.startedAt), [db])
 
-/** Total ms today; ticks while a timer is running. Entries count on the day they started. */
-export function useTodayTotal(db: KaizenDB = sharedDb) {
-  const entries = useTodayEntries(db)
-  const now = useNow(!!entries?.some((e) => e.isOpen && !e.pausedAt))
-  return (entries ?? []).reduce((sum, e) => sum + elapsed(e, now), 0)
-}
-
 /** This week's (Monday start) total ms per activity, largest first. */
 export function useWeekTotals(db: KaizenDB = sharedDb) {
   const entries = useLiveQuery(() => since(db, startOfWeek(new Date())), [db])

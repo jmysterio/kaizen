@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db as shared, type KaizenDB } from '../db'
+import { DATE_KEY } from '../dates'
 import { makeRepo } from '../repo'
 import type { DateKey, Goal } from '../types'
 import { MAX_GOALS, writeSlots, type Box } from './dailyGoals'
@@ -13,7 +14,6 @@ export const STATUSES: { id: Goal['status']; label: string }[] = [
 
 export type GoalInput = Pick<Goal, 'title' | 'description' | 'category' | 'year' | 'targetDate' | 'status' | 'progress'>
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/
 
 /** Checks and tidies a goal: a title, a real year, a known status, progress 0–100 and an optional real date. */
 function clean(input: GoalInput): GoalInput {
@@ -22,7 +22,7 @@ function clean(input: GoalInput): GoalInput {
   if (!Number.isInteger(input.year) || input.year < 2000 || input.year > 2100) throw new Error('Choose a year.')
   if (!STATUSES.some((s) => s.id === input.status)) throw new Error('Choose a status.')
   if (!(input.progress >= 0 && input.progress <= 100)) throw new Error('Progress runs from 0 to 100.')
-  if (input.targetDate && !DATE.test(input.targetDate)) throw new Error('Choose a real target date.')
+  if (input.targetDate && !DATE_KEY.test(input.targetDate)) throw new Error('Choose a real target date.')
   return {
     title,
     description: input.description?.trim() || undefined,
