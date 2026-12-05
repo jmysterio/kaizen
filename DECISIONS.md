@@ -8,9 +8,15 @@ Short log of significant choices and why. Newest first.
   no torii, red suns or kanji) still apply to them.
 - **The bundled picture changes daily** within the current theme (spec §18 open question). The same picture holds
   all day, so nothing shifts while the app is in use. The owner's own photo per theme still overrides it.
-- **The affirmation splash sits on today's watercolor** for the theme, with the words on a glass panel, and no
-  longer says "Inspired by Marcus Aurelius" (owner). The credit stays on the Affirmations page. The splash always
-  uses a bundled watercolor, even when the owner has set their own background photo.
+- **The affirmation splash is today's watercolor with the words painted into it** (owner): no panel; the words ink
+  in one by one over a patch of mist in the picture's open sky while the picture drifts slowly. It no longer says
+  "Inspired by Marcus Aurelius"; the credit stays on the Affirmations page. It always uses a bundled watercolor.
+- **Today is only what the day needs** (owner): the journal button at the top, then the day's goals (or, in the
+  evening, tomorrow's plan), then habits. The greeting card, today's question, the timer card and this week's
+  priorities are gone from Today; weekly priorities moved to the Goals page (and stay on Weekly Review), the timer
+  is its own tab.
+- **More of the picture shows through** (owner): glass is 40% opaque with a 12px blur (was 60% and 24px), and the
+  tint over the background is 20% (was 45%). Typing areas stay solid.
 - Cost: ~0.8 MB more in the offline cache (10 pictures instead of 3).
 
 ## 2026-12-04 — One clock for every page; Phase 6 decided and parked

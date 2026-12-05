@@ -13,7 +13,7 @@ Everything is stored on your device. The only thing sent anywhere is a copy to y
 - ✅ **Phase 2a — Tomorrow's goals:** set up to three goals the evening before; see and close them on Today.
 - ✅ **Phase 2b — Morning pages:** affirmation splash on opening, Affirmations page, 7 Habits page.
 - ✅ **Phase 3 — Year Calendar:** events (trips, milestones, deadlines) on a scrollable year, coming up, and each day's log.
-- ✅ **Phase 4a — Goals:** annual goals, up to three weekly priorities on Today, time toward a goal, goal dates on the Year page.
+- ✅ **Phase 4a — Goals:** annual goals, up to three weekly priorities (on the Goals page), time toward a goal, goal dates on the Year page.
 - ✅ **Phase 4b — Weekly Review:** the week in numbers, look-back questions saved as you type, next week's priorities,
   and a Markdown review packet to copy or save.
 - ✅ **Phase 5 — Hardening:** full audit, a crash or failed save now says so, the journal forms editor keeps the
