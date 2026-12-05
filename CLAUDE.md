@@ -5,7 +5,7 @@ Prioritise usability, simplicity, data integrity, privacy and mobile performance
 Challenge unnecessary requirements. Build one thing at a time.
 
 Why the app exists and the rules for every build decision: PHILOSOPHY.md (read it first).
-Full plan and reasoning: ARCHITECTURE.md, DESIGN_SYSTEM.md, DECISIONS.md. Status: README.md.
+Full plan and reasoning: ARCHITECTURE.md, DESIGN_SYSTEM.md, DECISIONS.md. Status: DEVELOPMENT.md.
 
 ## Commands
 - `npm run dev` — dev server at http://localhost:5173/kaizen/
@@ -42,7 +42,7 @@ Settings → Diagnostics replaces Safari Web Inspector. Deployed to GitHub Pages
 ## V1 scope — the six
 Today · Journal · Habits · Timer · Year Calendar · Weekly Review, plus a light goals layer
 (annual goals + weekly priorities), Settings, and the Tomorrow's goals and Morning pages below. Habit helpers come
-after v1. The owner ended the trial early on 2026-12-02 to build the remaining phases in order (README status).
+after v1. The owner ended the trial early on 2026-12-02 to build the remaining phases in order (DEVELOPMENT.md status).
 **No explain-backs, quizzes or hands-on tasks in this repo** (owner's decision, 2026-12-02); its old quiz records stay.
 Everything else is backlog: monthly/quarterly/annual reviews,
 full goal cascade, Google Calendar, charts, push reminders, local speech-to-text, sync, voice inbox, LLM reviews.
@@ -85,4 +85,4 @@ Critique UI with the impeccable, hallmark and ui-ux-pro-max skills. Reference re
 (LAN link) → merge only after the owner's OK.
 Before merge: `npm test` + `npm run e2e` pass → `/ponytail-review` (evaluate, don't blindly apply) →
 impeccable detect + DESIGN_REVIEW checklist on the iPhone for UI → no unresolved data-integrity or security issue.
-Phase end: `/ponytail-audit`. Keep README status, DECISIONS.md and ARCHITECTURE.md current.
+Phase end: `/ponytail-audit`. Keep DEVELOPMENT.md status, DECISIONS.md and ARCHITECTURE.md current.
