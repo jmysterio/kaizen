@@ -4,6 +4,9 @@ import type { DateKey } from './types'
 export const toDateKey = (d: Date = new Date()): DateKey =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
+/** The shape of a `YYYY-MM-DD` key, for checking input. */
+export const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/
+
 /** Local midnight of a `YYYY-MM-DD` key. */
 export const fromDateKey = (key: DateKey) => {
   const [y, m, d] = key.split('-').map(Number)

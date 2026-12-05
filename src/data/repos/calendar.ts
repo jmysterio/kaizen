@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db as shared, type KaizenDB } from '../db'
+import { DATE_KEY } from '../dates'
 import { makeRepo } from '../repo'
 import type { CalendarEvent, DateKey } from '../types'
 import { goalTargets } from './goals'
@@ -13,7 +14,6 @@ export const CATEGORIES: { id: CalendarEvent['category']; label: string }[] = [
 
 export type EventInput = Pick<CalendarEvent, 'title' | 'category' | 'startDate' | 'endDate' | 'note'>
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/
 const lastDay = (e: Pick<CalendarEvent, 'startDate' | 'endDate'>) => e.endDate ?? e.startDate
 
 /** Checks and tidies an event: a title, a known category, real dates, and an end that isn't before the start. */
@@ -21,9 +21,9 @@ function clean(input: EventInput): EventInput {
   const title = input.title.trim()
   if (!title) throw new Error('Give the event a name.')
   if (!CATEGORIES.some((c) => c.id === input.category)) throw new Error('Choose a kind of event.')
-  if (!DATE.test(input.startDate)) throw new Error('Choose a start date.')
+  if (!DATE_KEY.test(input.startDate)) throw new Error('Choose a start date.')
   const endDate = input.endDate && input.endDate !== input.startDate ? input.endDate : undefined
-  if (endDate && (!DATE.test(endDate) || endDate < input.startDate)) throw new Error('The end can’t be before the start.')
+  if (endDate && (!DATE_KEY.test(endDate) || endDate < input.startDate)) throw new Error('The end can’t be before the start.')
   return { title, category: input.category, startDate: input.startDate, endDate, note: input.note?.trim() || undefined }
 }
 

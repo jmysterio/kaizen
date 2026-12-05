@@ -1,17 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db as shared, type KaizenDB } from '../db'
-import { toDateKey } from '../dates'
+import { fromDateKey, toDateKey } from '../dates'
 import { makeRepo, type NewRecord } from '../repo'
 import type { DateKey, Habit, HabitCompletion } from '../types'
 
 export const addDays = (key: DateKey, n: number): DateKey => {
-  const [y, m, d] = key.split('-').map(Number)
-  return toDateKey(new Date(y, m - 1, d + n))
+  const d = fromDateKey(key)
+  return toDateKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n))
 }
-const dow = (key: DateKey) => {
-  const [y, m, d] = key.split('-').map(Number)
-  return new Date(y, m - 1, d).getDay()
-}
+const dow = (key: DateKey) => fromDateKey(key).getDay()
 /** Weeks run Monday to Sunday. */
 const weekStart = (key: DateKey) => addDays(key, -((dow(key) + 6) % 7))
 
