@@ -70,6 +70,25 @@ describe('backup', () => {
     expect(await db.journal.count()).toBe(3)
   })
 
+  it('merge keeps this device’s settings and adds only the missing ones', async () => {
+    const db = freshDb()
+    await db.settings.put({ key: 'theme', value: 'evening' })
+    await db.meta.put({ key: 'lastBackupAt', value: 100 })
+    await importBackup(
+      validateBackup({
+        app: 'kaizen', schemaVersion: 1, exportedAt: 0,
+        tables: {
+          settings: [{ key: 'theme', value: 'morning' }, { key: 'photo.day', value: 'data:x' }],
+          meta: [{ key: 'lastBackupAt', value: 1 }],
+        },
+      }),
+      'merge', db,
+    )
+    expect((await db.settings.get('theme'))?.value).toBe('evening')
+    expect((await db.settings.get('photo.day'))?.value).toBe('data:x')
+    expect((await db.meta.get('lastBackupAt'))?.value).toBe(100)
+  })
+
   it('rejects bad files without touching data', async () => {
     expect(() => validateBackup({})).toThrow('Not a Kaizen backup')
     expect(() => validateBackup({ app: 'kaizen', schemaVersion: 99, tables: {} })).toThrow('newer version')

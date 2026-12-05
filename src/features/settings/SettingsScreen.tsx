@@ -114,7 +114,7 @@ export function SettingsScreen() {
                 {Object.values(countRecords(pending)).reduce((a, b) => a + b, 0)} records.
               </p>
               <p className="mt-1 text-sm text-ink-muted">
-                Replace erases what is on this device first. Merge keeps the newer copy of each record.
+                Replace erases what is on this device first. Merge keeps the newer copy of each record, and this device’s settings.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button className={primary} onClick={() => restore('merge')} disabled={busy}>Merge</button>
