@@ -67,7 +67,7 @@ Steps 1–3 feed the mind, step 4 records the truth, and steps 5–6 turn that t
    actually feel before adding features. Six exceptional features beat fifteen mediocre ones.
 8. **Calm and private.** The app should feel peaceful and keep my data on my own devices. Prompts are original
    wording inspired by these ideas — never passages from the books. Affirmations are paraphrases, labelled
-   "inspired by Marcus Aurelius".
+   "inspired by Marcus Aurelius" on the Affirmations page (the splash shows only the words).
 9. **Suggest, never decide.** Calendar events and bad-habit ideas come from my own input, and nothing is added or
    sent until I approve it. Bad habits are met with curiosity, never judgement.
 

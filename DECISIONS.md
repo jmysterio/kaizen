@@ -8,6 +8,9 @@ Short log of significant choices and why. Newest first.
   no torii, red suns or kanji) still apply to them.
 - **The bundled picture changes daily** within the current theme (spec §18 open question). The same picture holds
   all day, so nothing shifts while the app is in use. The owner's own photo per theme still overrides it.
+- **The affirmation splash sits on today's watercolor** for the theme, with the words on a glass panel, and no
+  longer says "Inspired by Marcus Aurelius" (owner). The credit stays on the Affirmations page. The splash always
+  uses a bundled watercolor, even when the owner has set their own background photo.
 - Cost: ~0.8 MB more in the offline cache (10 pictures instead of 3).
 
 ## 2026-12-04 — One clock for every page; Phase 6 decided and parked
