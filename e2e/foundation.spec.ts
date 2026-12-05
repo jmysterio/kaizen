@@ -63,7 +63,11 @@ test('a chosen theme sticks across reloads, with no flash back to Automatic', as
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', '')
 })
 
-test('Today shows the greeting header even without photos', async ({ page }) => {
+test('Today is the journal button first, then the day’s goals and habits, and nothing else', async ({ page }) => {
+  await page.clock.install({ time: new Date(2030, 0, 7, 9) }) // a morning: no plan for tomorrow yet
   await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Good morning|Stay with what matters|Take a moment/)
+  const main = page.getByRole('main')
+  await expect(main.getByRole('link').first()).toHaveText('Write today’s entry')
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Habits']) // no goals set today
+  await expect(main).not.toContainText(/This week|Start a timer|Today’s question|Good morning/)
 })

@@ -36,7 +36,7 @@ export function Shell() {
       {/* Time-of-day photo behind every page (not the sidebar); the canvas tint keeps loose text readable. */}
       <div aria-hidden className="fixed inset-0 -z-10 md:left-56">
         <img key={photo} src={photo} alt="" className="size-full object-cover" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-        <div className="absolute inset-0 bg-canvas/45" />
+        <div className="absolute inset-0 bg-canvas/20" />
       </div>
       {/* Desktop sidebar */}
       <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-56 shrink-0 border-r border-line bg-canvas px-3 py-8 md:block">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitWithin } from '../data/repos/photos'
+import { DEFAULT_PHOTOS, defaultPhoto, fitWithin } from '../data/repos/photos'
 import { resolveTheme, themeForHour } from './theme'
 
 describe('theme', () => {
@@ -12,6 +12,23 @@ describe('theme', () => {
     expect(resolveTheme('auto', 8)).toBe('morning')
     expect(resolveTheme('dark', 20)).toBe('evening') // old System/Light/Dark setting
     expect(resolveTheme(undefined, 12)).toBe('day')
+  })
+})
+
+describe('default photos', () => {
+  const day = (d: number) => new Date(2027, 2, d, 9) // March, across the US DST change on the 14th
+
+  it('keeps one picture all day and moves to the next one each day', () => {
+    expect(defaultPhoto('morning', new Date(2027, 2, 1, 0, 1))).toBe(defaultPhoto('morning', new Date(2027, 2, 1, 23, 59)))
+    expect(defaultPhoto('morning', day(1))).not.toBe(defaultPhoto('morning', day(2)))
+  })
+
+  it('shows every picture of a theme in turn, DST included', () => {
+    for (const theme of ['morning', 'day', 'evening'] as const) {
+      const n = DEFAULT_PHOTOS[theme].length
+      const seen = new Set(Array.from({ length: n }, (_, i) => defaultPhoto(theme, day(12 + i))))
+      expect(seen.size).toBe(n)
+    }
   })
 })
 

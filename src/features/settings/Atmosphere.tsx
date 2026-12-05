@@ -46,7 +46,7 @@ export function Atmosphere() {
   return (
     <Card>
       <h2 className="font-medium">Atmosphere</h2>
-      <p className="mt-1 text-sm text-ink-muted">The background photo for each time of day. Yours stay on this device and are included in backups.</p>
+      <p className="mt-1 text-sm text-ink-muted">The background picture for each time of day. The defaults change daily. Your own photos stay on this device and are included in backups.</p>
       <ul className="mt-2 divide-y divide-line">
         {THEMES.filter((t) => t.id !== 'auto').map((t) => (
           <PhotoRow key={t.id} theme={t.id as Theme} label={t.label} />

@@ -2,7 +2,20 @@ import type { Theme } from '../../app/theme'
 import { setSetting, useSetting } from './settings'
 
 const key = (theme: Theme) => `photo.${theme}`
-export const defaultPhoto = (theme: Theme) => `${import.meta.env.BASE_URL}photos/${theme}.webp`
+
+/** Bundled watercolors in public/photos/<theme>-<name>.webp (credits: design-references/PHOTO_CREDITS.md). */
+export const DEFAULT_PHOTOS: Record<Theme, string[]> = {
+  morning: ['misty-ridges', 'bamboo-mist', 'still-lake'],
+  day: ['pine-branch', 'waterfall-cliff', 'cedar-path', 'stone-garden'],
+  evening: ['stone-lantern', 'dusk-lake', 'veranda'],
+}
+
+/** Today's bundled picture for a theme: the same all day, the next one tomorrow. */
+export const defaultPhoto = (theme: Theme, now = new Date()) => {
+  const dayNumber = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5 // local date, immune to DST
+  const names = DEFAULT_PHOTOS[theme]
+  return `${import.meta.env.BASE_URL}photos/${theme}-${names[dayNumber % names.length]}.webp`
+}
 
 export const useCustomPhoto = (theme: Theme) => useSetting<string | null>(key(theme), null)
 /** The user's own photo for a theme, or the bundled default. */

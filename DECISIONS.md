@@ -2,6 +2,24 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-04 — Watercolor backgrounds that change daily
+- **Ink-watercolor art replaces the three Unsplash photos** (owner). Ten original pictures, three to four per
+  theme, keep the Japanese-calm mood without stock photography; spec §6's photo rules (calm, open space at the top,
+  no torii, red suns or kanji) still apply to them.
+- **The bundled picture changes daily** within the current theme (spec §18 open question). The same picture holds
+  all day, so nothing shifts while the app is in use. The owner's own photo per theme still overrides it.
+- **The affirmation splash is today's watercolor with the words painted into it** (owner): no panel; the words ink
+  in one by one over a patch of mist in the picture's open sky while the picture drifts slowly. It stays one second longer, since
+  reading starts once the first word has inked in. It no longer says
+  "Inspired by Marcus Aurelius"; the credit stays on the Affirmations page. It always uses a bundled watercolor.
+- **Today is only what the day needs** (owner): the journal button at the top, then the day's goals (or, in the
+  evening, tomorrow's plan), then habits. The greeting card, today's question, the timer card and this week's
+  priorities are gone from Today; weekly priorities moved to the Goals page (and stay on Weekly Review), the timer
+  is its own tab.
+- **More of the picture shows through** (owner): glass is 40% opaque with a 12px blur (was 60% and 24px), and the
+  tint over the background is 20% (was 45%). Typing areas stay solid.
+- Cost: ~0.8 MB more in the offline cache (10 pictures instead of 3).
+
 ## 2026-12-04 — One clock for every page; Phase 6 decided and parked
 - **The day changes at midnight on every page** (owner). Tomorrow's goals and weekly priorities used to wait until
   4 AM; now something done at 00:30 belongs to the new day, as habits and the journal already did. Goals left open

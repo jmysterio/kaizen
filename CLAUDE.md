@@ -53,7 +53,7 @@ full goal cascade, Google Calendar, charts, push reminders, local speech-to-text
   stacking note. Reward consistency over perfection.
 - TIMER: start/stop/pause/resume/switch, manual entries, daily/weekly totals, optional habit/goal link.
 - GOALS (Phase 4a, built): annual goals (`src/data/repos/goals.ts`, Goals page under More) and up to three weekly
-  priorities on Today (`tasks` rows, `kind: 'weekly-priority'`, ISO `week` from `isoWeek` in dates.ts). Timer entries
+  priorities on the Goals page and Weekly Review (`tasks` rows, `kind: 'weekly-priority'`, ISO `week` from `isoWeek` in dates.ts). Timer entries
   and priorities may point at a goal; active goals' target dates show on the Year page.
 - YEAR CALENDAR (Phase 3, built): purpose-built, no stock month widget. 12 months (two columns on desktop, scrolling on
   iPhone) on solid cards, Monday first; events from `src/data/repos/calendar.ts`; a day shows its events and log.
@@ -76,7 +76,7 @@ Target look: DESIGN_SYSTEM.md (owner's v1.1 spec — source of truth) + `design-
 Follow the spec's §17 image-reference workflow; the written spec wins over images. Use role token classes
 (`bg-canvas`, `bg-surface`, `text-ink`, `text-ink-muted`, `border-line`, `bg-primary text-on-primary`, `bg-accent`,
 `font-display`) — never raw hex. Green (`accent`) is rare. Everything must work in Morning, Daytime and Evening.
-Use `Screen` / `Card` / `Hero` and `primary` / `quiet`. Lucide icons strokeWidth 1.75. Touch targets ≥ 44px.
+Use `Screen` / `Card` / `Section` and `primary` / `quiet`. Lucide icons strokeWidth 1.75. Touch targets ≥ 44px.
 Critique UI with the impeccable, hallmark and ui-ux-pro-max skills. Reference repos in ../ are READ-ONLY.
 
 ## Workflow

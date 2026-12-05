@@ -61,7 +61,7 @@ function PrioritiesForm({ week, priorities, goals, done }: { week: string; prior
 }
 
 /** A week's priorities (up to three, each maybe toward a goal): tick them, or set them. */
-export function Priorities({ week, title }: { week: string; title: string }) {
+export function Priorities({ week, title, onGoalsPage }: { week: string; title: string; onGoalsPage?: boolean }) {
   const priorities = usePriorities(week)
   const goals = useAllGoals()
   const [editing, setEditing] = useState(false)
@@ -91,5 +91,5 @@ export function Priorities({ week, title }: { week: string; title: string }) {
       </>
     )
   }
-  return <Section title={title} link={['goals', 'Goals']}>{body}</Section>
+  return <Section title={title} link={onGoalsPage ? undefined : ['goals', 'Goals']}>{body}</Section>
 }

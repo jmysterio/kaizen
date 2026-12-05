@@ -39,7 +39,7 @@
 :root,
 :root[data-theme="day"] {
   --k-canvas: #f1efe9;
-  --k-surface: rgb(248 247 243 / 0.6); /* glass over the photo */
+  --k-surface: rgb(248 247 243 / 0.4); /* glass over the photo */
   --k-surface-raised: #fcfbf8;
   --k-surface-muted: #e6e3dc;
   --k-ink: #292a28;
@@ -57,7 +57,7 @@
 /* Morning — "First light" (§5.1): warmer ivory, brighter, same charcoal type. */
 :root[data-theme="morning"] {
   --k-canvas: #f5f2eb;
-  --k-surface: rgb(251 249 244 / 0.6);
+  --k-surface: rgb(251 249 244 / 0.4);
   --k-surface-raised: #fffefb;
   --k-surface-muted: #ebe6dc;
   --k-ink: #292a28;
@@ -75,7 +75,7 @@
 /* Evening — "Warm retreat" (§5.3): walnut and charcoal-brown, paper text, amber like lamplight. */
 :root[data-theme="evening"] {
   --k-canvas: #1f1b17;
-  --k-surface: rgb(41 36 31 / 0.6);
+  --k-surface: rgb(41 36 31 / 0.4);
   --k-surface-raised: #322c26;
   --k-surface-muted: #3b342d;
   --k-ink: #eae6dc; /* paper */
@@ -110,12 +110,31 @@ p {
   text-wrap: pretty;
 }
 
-/* Frosted glass over the background photo. Everything with text on the photo sits on one of these. */
+/* Splash: each word inks in from a blur, and the painting drifts slowly. Reduced motion (below) shows them at once. */
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.08);
+  }
+}
+@utility animate-ink {
+  animation: ink-in 1.2s var(--ease-calm) both;
+}
+@utility animate-drift {
+  animation: drift 12s ease-out both;
+}
+
+/* Frosted glass over the background photo. Everything with text on the photo sits on one of these (but the splash). */
 @utility glass {
   background-color: var(--k-surface);
   border: 1px solid var(--k-line);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 :focus-visible {
