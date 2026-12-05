@@ -39,16 +39,27 @@ export function Splash() {
   }, [shown])
 
   if (shown === null) return null
+  const words = AFFIRMATIONS[shown].split(' ')
   return (
     <button
       autoFocus
       onClick={() => setShown(null)}
-      className={`fixed inset-0 z-50 isolate flex flex-col items-center justify-center bg-canvas px-6 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-center transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none ${leaving ? 'pointer-events-none opacity-0' : ''}`}
+      className={`fixed inset-0 z-50 flex flex-col items-center overflow-hidden bg-canvas px-8 text-center transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none ${leaving ? 'pointer-events-none opacity-0' : ''}`}
     >
-      <img src={photo} alt="" className="absolute inset-0 -z-10 size-full object-cover" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-      <span className="glass block max-w-md rounded-sheet px-6 py-8">
-        <span className="block font-display text-2xl leading-snug text-ink md:text-3xl">{AFFIRMATIONS[shown]}</span>
-        <span className="mt-6 block text-sm text-ink-muted">Tap to continue</span>
+      <img src={photo} alt="" className="animate-drift absolute inset-0 size-full object-cover" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
+      {/* No panel: the words sit in a patch of mist in the painting's open sky, inked like the brushwork (multiply on light paper). */}
+      <span className="relative mt-[calc(env(safe-area-inset-top)+14vh)] block max-w-md">
+        <span aria-hidden className="absolute -inset-x-20 -inset-y-20 bg-[radial-gradient(closest-side,var(--color-canvas)_35%,transparent)]" />
+        <span className="relative block font-display text-2xl leading-snug text-ink mix-blend-multiply [text-shadow:0_0_14px_var(--color-canvas),0_0_3px_var(--color-canvas)] in-data-[theme=evening]:mix-blend-normal md:text-3xl">
+          {words.map((w, i) => (
+            <span key={i}>
+              <span className="animate-ink inline-block" style={{ animationDelay: `${300 + i * 90}ms` }}>{w}</span>{' '}
+            </span>
+          ))}
+        </span>
+      </span>
+      <span className="animate-ink absolute bottom-[calc(env(safe-area-inset-bottom)+2.5rem)] rounded-full bg-canvas/70 px-4 py-1 text-sm text-ink" style={{ animationDelay: `${600 + words.length * 90}ms` }}>
+        Tap to continue
       </span>
     </button>
   )
