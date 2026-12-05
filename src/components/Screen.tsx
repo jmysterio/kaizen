@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { href } from '../app/router'
 
-/** Page frame: large serif title, optional action, content. Without a title it starts flush (Today, under its Hero). */
+/** Page frame: large serif title, optional action, content. Without a title it starts flush (Today). */
 export function Screen({ title, action, children }: { title?: string; action?: ReactNode; children: ReactNode }) {
   return (
     <main className={`mx-auto w-full max-w-2xl px-5 pb-32 md:px-10 md:pb-12 ${title ? 'pt-6 md:pt-12' : 'md:pt-10'}`}>

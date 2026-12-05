@@ -23,8 +23,7 @@ test('set a goal, aim the week and the timer at it, see its date on the Year pag
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(item).toContainText('40%')
 
-  // This week's priorities on Today, one toward the goal. Ticks survive a reload.
-  await page.goto('./#/today')
+  // This week's priorities on the Goals page, one toward the goal. Ticks survive a reload.
   const week = card(page, 'This week')
   await week.getByRole('button', { name: 'Set priorities' }).click()
   await week.getByLabel('Priority 1').fill('Three runs')
@@ -67,7 +66,7 @@ test('set a goal, aim the week and the timer at it, see its date on the Year pag
 
   // A new week starts with no priorities.
   await page.clock.setSystemTime(new Date(2030, 0, 14, 9))
-  await page.goto('./#/today')
+  await page.goto('./#/goals')
   await expect(card(page, 'This week').getByRole('button', { name: 'Set priorities' })).toBeVisible()
 })
 

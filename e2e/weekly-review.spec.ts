@@ -73,9 +73,9 @@ test('review the week, answer as you type, plan next week, take the packet, and 
   await expect(page.getByLabel(FIRST)).toHaveValue('')
   await expect(card(page, 'How it went')).toContainText('No entries')
 
-  // Monday: Today shows the plan, and the review opens on the week that just ended.
+  // Monday: the Goals page shows the plan, and the review opens on the week that just ended.
   await page.clock.setSystemTime(new Date(2030, 0, 14, 9))
-  await page.goto('./#/today')
+  await page.goto('./#/goals')
   await expect(card(page, 'This week')).toContainText('Plan the trip')
   await page.goto('./#/review')
   await expect(page.getByRole('heading', { level: 2, name: /Jan 7\s*–\s*13, 2030/ })).toBeVisible()

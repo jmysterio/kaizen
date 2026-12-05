@@ -3,9 +3,10 @@ import { useState } from 'react'
 import { Card, Screen } from '../../components/Screen'
 import { PeriodSwitch } from '../../components/PeriodSwitch'
 import { primary, quiet } from '../../components/styles'
-import { fromDateKey } from '../../data/dates'
+import { fromDateKey, isoWeek } from '../../data/dates'
 import { STATUSES, addGoal, removeGoal, updateGoal, useGoalsInYear } from '../../data/repos/goals'
 import type { Goal } from '../../data/types'
+import { Priorities } from './Priorities'
 
 const field =
   'min-h-11 w-full rounded-card border border-line bg-canvas px-3 text-base placeholder:text-ink-muted focus:border-ink-muted focus:outline-none'
@@ -179,6 +180,8 @@ export function GoalsScreen() {
           )}
         </section>
       )}
+
+      <Priorities week={isoWeek(new Date())} title="This week" onGoalsPage />
     </Screen>
   )
 }
