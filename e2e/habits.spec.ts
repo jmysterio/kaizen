@@ -1,5 +1,23 @@
 import { expect, test } from './fixtures'
 
+test('a new day shows unticked habits when the app comes back, so they can be ticked again', async ({ page }) => {
+  await page.clock.install({ time: new Date(2030, 0, 7, 21) })
+  await page.goto('./#/habits')
+  await page.getByRole('button', { name: 'New' }).click()
+  await page.getByLabel('Name').fill('Read')
+  await page.getByLabel('Minimum').fill('1 page')
+  await page.getByLabel('Target', { exact: true }).fill('1 chapter')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await page.getByRole('button', { name: 'Mark Read done' }).click()
+  await expect(page.getByRole('button', { name: 'Undo Read' })).toBeVisible()
+
+  // Next morning, the app still open on Habits.
+  await page.clock.setSystemTime(new Date(2030, 0, 8, 7))
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await page.getByRole('button', { name: 'Mark Read done' }).click()
+  await expect(page.getByText('2 day streak')).toBeVisible()
+})
+
 test('create, complete minimum, upgrade to target, persists on reload, archive', async ({ page }) => {
   await page.goto('./#/habits')
   await page.getByRole('button', { name: 'New' }).click()
