@@ -28,7 +28,7 @@ test('it leaves by itself, and comes back only after 30 minutes away', async ({ 
   await page.clock.install()
   await page.goto('./#/today')
   await expect(splash(page)).toBeVisible()
-  await page.clock.runFor(9000) // the longest affirmation stays about 8 s
+  await page.clock.runFor(10_000) // the longest affirmation stays about 9 s (ink-in second included)
   await expect(splash(page)).toHaveCount(0)
 
   await setVisible(page, false)

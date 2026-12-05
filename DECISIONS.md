@@ -9,7 +9,8 @@ Short log of significant choices and why. Newest first.
 - **The bundled picture changes daily** within the current theme (spec §18 open question). The same picture holds
   all day, so nothing shifts while the app is in use. The owner's own photo per theme still overrides it.
 - **The affirmation splash is today's watercolor with the words painted into it** (owner): no panel; the words ink
-  in one by one over a patch of mist in the picture's open sky while the picture drifts slowly. It no longer says
+  in one by one over a patch of mist in the picture's open sky while the picture drifts slowly. It stays one second longer, since
+  reading starts once the first word has inked in. It no longer says
   "Inspired by Marcus Aurelius"; the credit stays on the Affirmations page. It always uses a bundled watercolor.
 - **Today is only what the day needs** (owner): the journal button at the top, then the day's goals (or, in the
   evening, tomorrow's plan), then habits. The greeting card, today's question, the timer card and this week's

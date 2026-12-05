@@ -31,7 +31,7 @@ export function Splash() {
 
   useEffect(() => {
     if (shown === null) return
-    const ms = readMs(AFFIRMATIONS[shown])
+    const ms = readMs(AFFIRMATIONS[shown]) + 1000 // reading starts once the first word has inked in
     // Two timers, not transitionend: with reduced motion there is no transition, and it must still go away.
     const fade = setTimeout(() => setLeaving(true), ms)
     const gone = setTimeout(() => setShown(null), ms + FADE_MS)
