@@ -2,6 +2,14 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-04 — Watercolor backgrounds that change daily
+- **Ink-watercolor art replaces the three Unsplash photos** (owner). Ten original pictures, three to four per
+  theme, keep the Japanese-calm mood without stock photography; spec §6's photo rules (calm, open space at the top,
+  no torii, red suns or kanji) still apply to them.
+- **The bundled picture changes daily** within the current theme (spec §18 open question). The same picture holds
+  all day, so nothing shifts while the app is in use. The owner's own photo per theme still overrides it.
+- Cost: ~0.8 MB more in the offline cache (10 pictures instead of 3).
+
 ## 2026-12-04 — One clock for every page; Phase 6 decided and parked
 - **The day changes at midnight on every page** (owner). Tomorrow's goals and weekly priorities used to wait until
   4 AM; now something done at 00:30 belongs to the new day, as habits and the journal already did. Goals left open
