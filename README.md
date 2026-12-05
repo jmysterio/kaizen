@@ -11,19 +11,19 @@
 
 Kaizen is a quiet app for my iPhone.
 
-It holds my journal, my habits, my goals and my time.
-It asks for a few taps and a few words.
+It holds my journal, my habits, my goals and my time.\
+It asks for a few taps and a few words.\
 Then it lets me go back to my day.
 
-The word *kaizen* means "change for the better."
+The word *kaizen* means "change for the better."\
 Here it means a small change, made again tomorrow.
 
 ## Why I made it
 
-I read books that changed how I think.
+I read books that changed how I think.\
 Then I closed them, and most of it faded.
 
-Reading was not enough. I needed a place to practise.
+Reading was not enough. I needed a place to practise.\
 I wanted that place to be calm, and to keep my words on my own devices.
 
 So I built it.
@@ -38,7 +38,7 @@ Each day, Kaizen helps me answer five questions.
 4. Where is my time really going?
 5. Am I making progress, and what can I improve tomorrow?
 
-The year shapes the week. The week shapes the day.
+The year shapes the week. The week shapes the day.\
 The day shows what really happened, and that shapes tomorrow.
 
 Every part of the app serves one of these questions.
@@ -79,9 +79,9 @@ The paintings follow the hour: morning, day and evening each have their own. A n
 
 Four teachers, each with one job.
 
-**Marcus Aurelius** shows me how to meet the day.
-**Stephen Covey** (*The 7 Habits of Highly Effective People*) shows me what deserves my attention.
-**James Clear** (*Atomic Habits*) shows me how small habits grow.
+**Marcus Aurelius** shows me how to meet the day.\
+**Stephen Covey** (*The 7 Habits of Highly Effective People*) shows me what deserves my attention.\
+**James Clear** (*Atomic Habits*) shows me how small habits grow.\
 **Kaizen** shows me how to get a little better, again and again.
 
 And a few promises the app keeps:
@@ -104,7 +104,7 @@ And a few promises the app keeps:
 
 Everything stays on the phone. Kaizen works offline. It has no accounts, no ads and no tracking.
 
-When I choose, it sends a copy over my own private network to my laptop.
+When I choose, it sends a copy over my own private network to my laptop.\
 A small receiver I wrote checks each copy and keeps it. It never writes over an old one.
 
 What it is built from:
