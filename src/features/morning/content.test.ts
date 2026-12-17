@@ -22,11 +22,14 @@ describe('morning pages content', () => {
 
   it('stays up long enough to read', () => {
     expect(readMs('Short.')).toBe(3000)
-    expect(readMs(AFFIRMATIONS[6])).toBeGreaterThan(7000) // the longest, about 27 words
+    const longest = AFFIRMATIONS.reduce((a, b) => (b.split(' ').length > a.split(' ').length ? b : a))
+    expect(readMs(longest)).toBeGreaterThan(7000) // the longest, about 27 words
   })
 
-  it('has all ten affirmations and all seven habits, numbered in order', () => {
-    expect(AFFIRMATIONS).toHaveLength(10)
+  it('has affirmations with no blank or repeated ones, and all seven habits, numbered in order', () => {
+    expect(AFFIRMATIONS.length).toBeGreaterThan(1)
+    expect(AFFIRMATIONS.every((a) => a.trim().length > 0)).toBe(true)
+    expect(new Set(AFFIRMATIONS).size).toBe(AFFIRMATIONS.length)
     expect(SEVEN_HABITS.flatMap((g) => g.habits.map((h) => h.n))).toEqual([1, 2, 3, 4, 5, 6, 7])
   })
 })

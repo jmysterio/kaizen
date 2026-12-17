@@ -1,6 +1,9 @@
 // Static content for the morning pages. It ships in the bundle, so it works offline and needs no table.
 
-/** The owner's affirmations: modern paraphrases inspired by Meditations, not Marcus Aurelius's exact words. */
+/**
+ * The owner's affirmations. The first ten are modern paraphrases inspired by Meditations, not Marcus Aurelius's exact
+ * words; the rest are short quotes the owner collected. No author names, so the splash shows just the words.
+ */
 export const AFFIRMATIONS = [
   'I have power over my mind, not outside events. My peace depends on how I interpret and respond to what happens.',
   'I am rising to do the work of a human being. I will act with purpose and discipline rather than stay stuck in comfort or intention.',
@@ -12,6 +15,17 @@ export const AFFIRMATIONS = [
   'The best revenge is not to be like my enemy. I will protect my character and refuse to mirror cruelty or pettiness.',
   'Today is not owed to me. Because my time is limited, I will treat this day as a gift and use it well.',
   'I will stand like a rock against crashing waves. Change and chaos are natural, and my core principles can stay steady.',
+  'The confidence you’re looking for will actually come from dissolving the ego.',
+  'If you see beauty in something, don’t wait for others to agree.',
+  'Don’t ruin a good today by thinking about a bad yesterday. Let it go.',
+  'Don’t let their opinions ruin your passions.',
+  'Regretting doing something is better than regretting not doing it.',
+  'A man who lacks purpose distracts himself with pleasure.',
+  'The tree that wants to reach heaven must first send its roots to hell.',
+  'Discipline is the art of not betraying yourself.',
+  'Unless you learn to face your own shadows, you will keep seeing them in others.',
+  'We romanticize the stars, but forget the dark is what made them visible.',
+  'If the world refuses to give you wings, grow your own.',
 ]
 
 export interface SevenHabit {

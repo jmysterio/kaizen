@@ -9,8 +9,8 @@ export function AffirmationsScreen() {
   return (
     <Screen title="Affirmations">
       <p className="glass mb-4 rounded-card p-4 text-sm text-ink-muted">
-        Inspired by Marcus Aurelius’s <cite>Meditations</cite>. Modern paraphrases, not his exact words. Read one slowly
-        and pick a single idea to carry through the day.
+        Words to grow on. The first ten are modern paraphrases inspired by Marcus Aurelius’s <cite>Meditations</cite>,
+        not his exact words. Read one slowly and pick a single idea to carry through the day.
       </p>
       <ol className="space-y-3">
         {AFFIRMATIONS.map((a, i) => (
