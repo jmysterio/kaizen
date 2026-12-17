@@ -63,7 +63,7 @@ full goal cascade, Google Calendar, charts, push reminders, local speech-to-text
 - TOMORROW'S GOALS (Phase 2a, built): up to three goals entered on Today the evening before, shown first the next day,
   closed that evening. `tasks` rows with `kind: 'daily-goal'`; every page changes day at midnight; evening (planning) starts at 4 PM (`isEvening` in dates.ts).
 - MORNING PAGES (Phase 2b, built): splash with one affirmation when the app opens, dismissed by a tap; Affirmations
-  page (all 10); 7 Habits page (original summary of each habit, with "add a habit"). Static content in
+  page (all of them); 7 Habits page (original summary of each habit, with "add a habit"). Static content in
   `src/features/morning/content.ts`, no new table. Playwright specs import `./fixtures`, which taps past the splash.
 - HABIT HELPERS (Phase 6, after Goals): suggest calendar events from goals, tasks, habits and daily input; suggest ways
   to stop bad habits mentioned in daily input. The owner approves each one. Decided 2026-12-04 (DECISIONS.md): guided
