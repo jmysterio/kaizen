@@ -81,8 +81,17 @@ Critique UI with the impeccable, hallmark and ui-ux-pro-max skills. Reference re
 
 ## Workflow
 **Every change goes through a pull request — never commit to `main` directly** (push to main = deploy).
-`feature/<name>` branch → `gh pr create` → `/ponytail-review` → owner checks on iPhone via `npm run dev -- --host`
-(LAN link) → merge only after the owner's OK.
-Before merge: `npm test` + `npm run e2e` pass → `/ponytail-review` (evaluate, don't blindly apply) →
+Agent Hub's release branches: `release/YYYY-MM-DD`, cut from `main` when work needs one; only one open at a time.
+Small fixes are commits on it. A feature gets `feature/<name>` off it and a pull request back into it (no release gate
+here, so the owner merges those). One release pull request goes into `main` → `/ponytail-review` → owner checks on iPhone
+via `npm run dev -- --host` (LAN link) → only the owner merges it, with a merge commit.
+Bug already live and urgent: `hotfix/<name>` off `main`, pull request into `main`, owner merges.
+Before merging into `main`: `npm test` + `npm run e2e` pass → `/ponytail-review` (evaluate, don't blindly apply) →
 impeccable detect + DESIGN_REVIEW checklist on the iPhone for UI → no unresolved data-integrity or security issue.
 Phase end: `/ponytail-audit`. Keep DEVELOPMENT.md status, DECISIONS.md and ARCHITECTURE.md current.
+
+## Process
+Follow Agent Hub, the shared process for all my repos. `AGENT-HUB.md` names the version this repo uses and links to it.
+On the laptop, Agent Hub is at `~/Documents/Repositories/agent-hub`. Branches, features, releases and deploys: its `devops/template/DEVOPS.md`. Stories and agents: its `AGILE-PROCESS.md`.
+Small tweaks for this repo only go in this repo's own files, like this CLAUDE.md. Shared changes go into Agent Hub, not here.
+Never edit the version line in `AGENT-HUB.md` by hand: Agent Hub opens a pull request for each new version.
