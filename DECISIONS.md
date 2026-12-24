@@ -2,6 +2,12 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-24 — Kaizen follows Agent Hub
+- **Shared process from Agent Hub** (owner): `AGENT-HUB.md` names the version in use.
+- **Release branches instead of one pull request to `main` per change** (owner): fixes collect on one
+  `release/YYYY-MM-DD` branch, so there is one iPhone check and one deploy per batch. Kaizen's own checks before
+  `main` stay.
+
 ## 2026-12-04 — Watercolor backgrounds that change daily
 - **Ink-watercolor art replaces the three Unsplash photos** (owner). Ten original pictures, three to four per
   theme, keep the Japanese-calm mood without stock photography; spec §6's photo rules (calm, open space at the top,
