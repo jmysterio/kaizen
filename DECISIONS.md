@@ -2,6 +2,13 @@
 
 Short log of significant choices and why. Newest first.
 
+## 2026-12-25 — Laptop copies get their own folder
+- **Copies move from `Documents\Input Data\kaizen` to `Documents\kaizen-backups`** (owner). `Input Data` is opened to AI
+  tools for the book notes, and giving a tool a folder gives it everything inside. The new folder is never shared.
+- A rule in a Markdown file only asks an AI not to look. The block is a `Read` deny rule in the owner's own Claude Code
+  settings on the laptop, not in this repo, so it covers every project.
+- Old files are copied over before the switch, so the `_FEWER` check still has a healthy copy to compare with.
+
 ## 2026-12-24 — Kaizen follows Agent Hub
 - **Shared process from Agent Hub** (owner): `AGENT-HUB.md` names the version in use.
 - **Release branches instead of one pull request to `main` per change** (owner): fixes collect on one

@@ -1,6 +1,6 @@
 # Kaizen copies: the one-page guide
 
-Your phone saves first, then sends a copy to the laptop. Copies are in `Documents\Input Data\kaizen`. Nothing there is
+Your phone saves first, then sends a copy to the laptop. Copies are in `Documents\kaizen-backups`. Nothing there is
 ever replaced or deleted. Two Windows tasks do the work: **Kaizen receiver** (starts within about 5 minutes of signing
 in, and again if it stops) and **Kaizen check** (every 30 minutes).
 
@@ -35,7 +35,7 @@ Background photos come only from a manual backup file.
 
 ## New laptop
 1. Install Tailscale (same account, turn off key expiry for this laptop), uv and Git. Set it not to sleep when plugged in.
-2. Clone the kaizen repo. Copy the files from the portable drive to `Documents\Input Data\kaizen`.
+2. Clone the kaizen repo. Copy the files from the portable drive to `Documents\kaizen-backups`.
 3. Run the set-up command above, then `& "C:\Program Files\Tailscale\tailscale.exe" serve --bg 8787`.
 4. Phone: type the new laptop's address in Settings → Laptop → **Sync now**.
 
