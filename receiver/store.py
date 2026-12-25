@@ -6,7 +6,7 @@ import os
 from datetime import UTC, datetime
 from pathlib import Path
 
-DATA = Path.home() / "Documents" / "Input Data" / "kaizen"  # outside every repo, not synced by OneDrive
+DATA = Path.home() / "Documents" / "kaizen-backups"  # its own folder, outside every repo
 KEY_TABLES = {"settings", "meta"}
 FLAG = "_FEWER"
 
