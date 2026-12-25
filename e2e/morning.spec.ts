@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { AFFIRMATIONS } from '../src/features/morning/content'
 // This file uses the plain test (not ./fixtures), because it tests the splash itself.
 
 const splash = (page: Page) => page.getByRole('button', { name: /Tap to continue/ })
@@ -51,7 +52,7 @@ test('never covers Settings, where restores happen', async ({ page }) => {
 test('morning pages: all affirmations, and a 7 Habits idea added as a habit', async ({ page }) => {
   await page.goto('./#/settings') // no splash here
   await page.goto('./#/affirmations')
-  await expect(page.locator('main ol > li')).toHaveCount(10)
+  await expect(page.locator('main ol > li')).toHaveCount(AFFIRMATIONS.length)
 
   await page.goto('./#/seven-habits')
   const habit7 = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Sharpen the saw' }) })
