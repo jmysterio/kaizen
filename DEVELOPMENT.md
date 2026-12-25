@@ -21,6 +21,8 @@ Status, install and develop notes. The README says what Kaizen is and why it exi
   - ✅ **Visual refresh** (2026-12-04): watercolor backgrounds, a painted splash, a simpler Today, and a new README.
   - Later: **Phase 6 — Habit helpers** (decided, parked): guided prompts for habits to build or stop, and reminders
     as calendar files.
+  - Backlog (2026-12-25): six epics to tighten the app before any public release, parked until the owner starts them
+    (docs/requirements/stories.md).
 
 Philosophy: PHILOSOPHY.md · Plan: ARCHITECTURE.md · DESIGN_SYSTEM.md · DECISIONS.md · instructions for Claude: CLAUDE.md
 

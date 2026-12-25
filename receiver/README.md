@@ -1,7 +1,7 @@
 # Kaizen receiver (runs on the laptop)
 
 Kaizen on the phone sends copies here over Tailscale, a private network between the owner's own devices. Each copy is
-checked and saved as a new file in `Documents\Input Data\kaizen`, never overwriting another. File names are in UTC.
+checked and saved as a new file in `Documents\kaizen-backups`, never overwriting another. File names are in UTC.
 `_FEWER` in a name means that copy had fewer records than the last healthy one. Each file is a normal Kaizen backup:
 restore it with Settings → Restore.
 
