@@ -6,7 +6,7 @@ import os
 from datetime import UTC, datetime
 from pathlib import Path
 
-DATA = Path.home() / "Documents" / "kaizen-backups"  # outside every repo and every folder shared with AI tools
+DATA = Path.home() / "Documents" / "kaizen-backups"  # its own folder, outside every repo
 KEY_TABLES = {"settings", "meta"}
 FLAG = "_FEWER"
 

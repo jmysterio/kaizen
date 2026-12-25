@@ -4,10 +4,11 @@ Short log of significant choices and why. Newest first.
 
 ## 2026-12-25 — Laptop copies get their own folder
 - **Copies move from `Documents\Input Data\kaizen` to `Documents\kaizen-backups`** (owner). `Input Data` is opened to AI
-  tools for the book notes, and giving a tool a folder gives it everything inside. The new folder is never shared.
-- A rule in a Markdown file only asks an AI not to look. The block is a `Read` deny rule in the owner's own Claude Code
-  settings on the laptop, not in this repo, so it covers every project.
-- Old files are copied over before the switch, so the `_FEWER` check still has a healthy copy to compare with.
+  tools for other work, and giving a tool a folder gives it everything inside.
+- **Claude may read the copies when the owner asks** (owner), later, to look for patterns in habits and journal entries.
+  So no `Read` deny rule on the folder; for now, written rules ask AI tools to leave personal information alone.
+- Copies still hold entries deleted in the app, so anything that reads them should skip rows with `deletedAt`.
+- Old files are copied over with the switch, so the `_FEWER` check still has a healthy copy to compare with.
 
 ## 2026-12-24 — Kaizen follows Agent Hub
 - **Shared process from Agent Hub** (owner): `AGENT-HUB.md` names the version in use.
